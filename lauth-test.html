@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Interventionen bei Lernstörungen</title>
+<meta name="claude:search" content="Interaktiver Lerntest auf Deutsch zum Buch Interventionen bei Lernstörungen (Lauth, Grünke, Brunstein 2025), Teil 1 und 2. Multiple-Choice-Fragen mit sofortigem Feedback, Tipp, Lösung und Seitenangabe sowie offene Fragen mit Musterlösung. Kapitel frei wählbar. Quiz, Prüfungsvorbereitung, Karteikarten.">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #5d6677; --line: #dfe3ea;
+    --accent: #3b5bdb; --on-accent: #fff; --accent-soft: #e8edff;
+    --ok: #2b8a3e; --ok-soft: #e6f6ea; --bad: #c92a2a; --bad-soft: #fdecec; --tip: #e67700; --tip-soft: #fff4e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      --bg: #14171d; --card: #1d2129; --text: #e7eaf0; --muted: #9aa3b2; --line: #313744;
+      --accent: #91a7ff; --on-accent: #14171d; --accent-soft: #252c44;
+      --ok: #69db7c; --ok-soft: #1c3324; --bad: #ff8787; --bad-soft: #3a1f22; --tip: #ffc078; --tip-soft: #3a2c17;
+    }
+  }
+  :root[data-theme=dark] {
+      --bg: #14171d; --card: #1d2129; --text: #e7eaf0; --muted: #9aa3b2; --line: #313744;
+      --accent: #91a7ff; --on-accent: #14171d; --accent-soft: #252c44;
+      --ok: #69db7c; --ok-soft: #1c3324; --bad: #ff8787; --bad-soft: #3a1f22; --tip: #ffc078; --tip-soft: #3a2c17;
+    }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 10px 16px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button.primary:disabled { opacity: .45; cursor: not-allowed; }
+  button.ghost { background: transparent; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .spacer { flex: 1; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .mode { text-align: left; padding: 16px; border-width: 2px; }
+  .mode.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .mode b { display: block; margin-bottom: 4px; }
+  .mode span { color: var(--muted); font-size: .9rem; }
+  .topics label { display: flex; gap: 8px; align-items: center; padding: 5px 0; }
+  .topics .count { color: var(--muted); font-size: .85rem; margin-left: auto; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+  .bar > div { height: 100%; background: var(--accent); transition: width .25s; }
+  .topic { display: inline-block; font-size: .8rem; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; margin-bottom: 10px; }
+  .q { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
+  .hint-multi { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt { text-align: left; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-width: 2px; }
+  .opt .k { flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; font-size: .8rem; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.right { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.missed { border-color: var(--ok); border-style: dashed; }
+  .opt:disabled { cursor: default; color: var(--text); }
+  .opt .mark { margin-left: auto; font-weight: 700; flex: none; }
+  .fb { margin-top: 16px; border-radius: 10px; padding: 14px 16px; }
+  .fb.ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .fb.bad { background: var(--bad-soft); border-left: 4px solid var(--bad); }
+  .fb h3 { margin: 0 0 6px; font-size: 1rem; }
+  .fb .tipbox { background: var(--tip-soft); border-left: 4px solid var(--tip); padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+  .fb ul { margin: 6px 0 10px; padding-left: 20px; }
+  .fb .exp { color: var(--text); font-size: .95rem; }
+  .tipbox.pre { background: var(--tip-soft); border-left: 4px solid var(--tip); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
+  .actions { margin-top: 16px; }
+  .answer { white-space: pre-line; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .score { font-size: 2.4rem; font-weight: 700; margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  td.n { text-align: right; white-space: nowrap; color: var(--muted); }
+  .kbd { color: var(--muted); font-size: .8rem; margin-top: 10px; }
+  @media (max-width: 520px) { .modes { grid-template-columns: 1fr; } }
+  .topics h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .topics label { min-height: 34px; }
+  .page { color: var(--muted); font-size: .85rem; }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+// Test zu Lauth, Grünke & Brunstein (Hrsg., 2025): Interventionen bei Lernstörungen, Teil 1 und Teil 2
+// t = Kapitel, s = Buchseite(n), q = Frage, m = mehrere richtig, o = [Antwort, richtig?], tip = Tipp, exp = Erklärung
+const K1="Kap. 1 · Lernstörungen: Einordnung und Erklärungen", K3="Kap. 3 · Rechenschwäche", K4="Kap. 4 · Beeinträchtigungen im Lesen und Rechtschreiben",
+ K9="Kap. 9 · Förderung von phonologischer Bewusstheit", K10="Kap. 10 · Aufbau von Lesefertigkeiten", K12="Kap. 12 · Reziprokes Lehren", K16="Kap. 16 · Förderung des Zahlverständnisses";
+const QUIZ = [
+// ── Kapitel 1 ──
+{t:K1,s:"22",q:"Was verlangt das „doppelte Diskrepanzkriterium“ der ICD-10?",
+ o:[["Minderleistung gegenüber der Altersnorm und gegenüber dem Intelligenzniveau",1],["Minderleistung in mindestens zwei schulischen Fertigkeitsbereichen",0],["Minderleistung im Schultest und zusätzlich im Lehrkrafturteil",0],["Minderleistung zu zwei Messzeitpunkten im Abstand von sechs Monaten",0]],
+ tip:"Womit wird die Leistung des Kindes verglichen? Es sind zwei Vergleichsmaßstäbe.",
+ exp:"Die Leistung muss sowohl unter der Alters- bzw. Klassennorm als auch deutlich unter dem Niveau liegen, das nach der allgemeinen Intelligenz zu erwarten wäre („erwartungswidrig“)."},
+{t:K1,s:"23",q:"Wodurch unterscheidet sich das DSM-5 bei der Diagnose einer Lernstörung von der ICD-10?",
+ o:[["Es verzichtet auf das IQ-Diskrepanzkriterium und fordert, dass die Symptome mindestens 6 Monate trotz gezielter Intervention bestehen.",1],["Es verlangt eine strengere IQ-Diskrepanz von mindestens zwei Standardabweichungen und keine vorherige Förderung.",0],["Es verzichtet auf Schulleistungstests und stützt sich allein auf das Urteil von Eltern und Lehrkräften.",0],["Es erkennt nur Störungen im Lesen und Rechnen an, nicht aber im schriftlichen Ausdruck.",0]],
+ tip:"Beim DSM-5 zählt, ob schon ernsthaft geholfen wurde.",
+ exp:"Nach DSM-5 ist keine IQ-Diskrepanz nötig. Entscheidend sind Dauer (mindestens 6 Monate) und Fortbestehen trotz gezielter Intervention. Eine testpsychologische und klinische Untersuchung verlangen beide Systeme."},
+{t:K1,s:"22–23",q:"Neben den Kindern mit doppelter Diskrepanz nennt das Kapitel drei weitere Gruppen mit gravierenden Lernproblemen. Welche?",m:true,
+ o:[["Kinder mit Lernschwäche (IQ 85–115, ohne IQ-Diskrepanz)",1],["Kinder mit Intelligenz im Grenzbereich (IQ 70–85)",1],["Underachiever mit äußerlich unauffälligen Schulleistungen",1],["Kinder mit leichter Intelligenzminderung (IQ unter 70)",0],["Kinder mit unkorrigierter Seh- oder Hörstörung",0]],
+ tip:"Zwei der Optionen sind Ausschlusskriterien und keine Zielgruppe.",
+ exp:"Lernschwäche, Borderline Intellectual Functioning (BIF) und Underachievement. Bei allen Gruppen besteht Interventionsbedarf. IQ unter 70 und Sinnesstörungen schließen die Diagnose Lernstörung dagegen aus."},
+{t:K1,s:"24–25",q:"In welchen Fällen ist die Diagnose einer Lernstörung nach ICD-10 und DSM-5 auszuschließen?",m:true,
+ o:[["Bei gravierenden Mängeln in der Beschulung, z. B. langer Abwesenheit",1],["Bei unzureichender Beherrschung der Unterrichtssprache",1],["Bei einer neurologischen Erkrankung oder Sinnesstörung",1],["Bei gleichzeitig vorliegender ADHS",0],["Bei Leistungsproblemen in mehr als einem Fach",0]],
+ tip:"Komorbidität ist kein Ausschlussgrund.",
+ exp:"Ausschlusskriterien sind neurologische Erkrankungen bzw. Sinnesstörungen, gravierende Beschulungsmängel (auch fehlende Unterrichtssprache) und eine intellektuelle Beeinträchtigung (IQ unter 70). ADHS tritt häufig komorbid auf, mehrere betroffene Bereiche sind ebenfalls möglich."},
+{t:K1,s:"25–27",q:"Ein Kind hat eine Rechenstörung und zusätzlich eine Lese- und Rechtschreibstörung. Wie wird das in der ICD-10 klassifiziert?",
+ o:[["F81.3 Kombinierte Störungen schulischer Fertigkeiten",1],["F81.0 Lese- und Rechtschreibstörung",0],["F81.8 Sonstige Entwicklungsstörungen schulischer Fertigkeiten",0],["F81.9 Entwicklungsstörung schulischer Fertigkeiten, nicht näher bezeichnet",0]],
+ tip:"Der Name der Kategorie beschreibt genau diese Mischung.",
+ exp:"F81.3 wird vergeben, wenn zusätzlich zur Rechenstörung (F81.2) auch das Lesen und/oder Rechtschreiben (F81.0 oder F81.1) beeinträchtigt ist."},
+{t:K1,s:"27",q:"Was ändert sich in der ICD-11 gegenüber der ICD-10?",m:true,
+ o:[["Eine isolierte Lesestörung ist diagnostizierbar.",1],["Die Kategorie „Kombinierte Störungen schulischer Fertigkeiten“ entfällt.",1],["Der schriftliche Ausdruck wird weiter gefasst, z. B. Grammatik und Kohärenz.",1],["Lesen und Rechtschreiben werden erstmals in einer gemeinsamen Kategorie erfasst.",0],["Die Rechenstörung ist nicht mehr als eigene Störung vorgesehen.",0]],
+ tip:"Die ICD-11 nähert sich dem DSM-5 an: Bereiche werden getrennt und einzeln „aufsummiert“.",
+ exp:"Lesen (6A03.0) und schriftlicher Ausdruck (6A03.1) werden getrennt klassifiziert, der Schreibbereich wird breiter gefasst und die kombinierte Störung entfällt zugunsten einzelner Diagnosen. Die gemeinsame Kategorie gab es in der ICD-10."},
+{t:K1,s:"29–30",q:"Was zeigte die Studie von Fischbach et al. (2013) zur Verbreitung von Lernstörungen und Lernschwächen?",
+ o:[["Rund 13 % der Kinder hatten eine Lernstörung, rund 23 % eine Lernschwäche ohne IQ-Diskrepanzkriterium.",1],["Rund 23 % der Kinder hatten eine Lernstörung, rund 13 % eine Lernschwäche ohne IQ-Diskrepanzkriterium.",0],["Rund 5 % der Kinder hatten eine Lernstörung, rund 50 % eine Lernschwäche ohne IQ-Diskrepanzkriterium.",0],["Mit und ohne IQ-Diskrepanzkriterium ergaben sich nahezu gleich hohe Anteile von etwa 13 %.",0]],
+ tip:"Fällt ein Kriterium weg, werden mehr Kinder erfasst.",
+ exp:"13.3 % Lernstörungen (mit IQ-Diskrepanz) gegenüber 23.3 % Lernschwächen (ohne). Folgenreich ist das, weil fast der Hälfte der lernschwachen Kinder Nachteilsausgleich und Förderung vorenthalten werden können."},
+{t:K1,s:"30",q:"Wie verteilen sich die Lernstörungen in der Studie von Fischbach et al. auf die Geschlechter?",
+ o:[["Lesen und Rechtschreiben: häufiger Jungen. Rechnen: häufiger Mädchen.",1],["Lesen und Rechtschreiben: häufiger Mädchen. Rechnen: häufiger Jungen.",0],["In allen drei Bereichen sind Jungen häufiger betroffen.",0],["In allen drei Bereichen sind beide Geschlechter gleich oft betroffen.",0]],
+ tip:"Schriftsprache und Rechnen zeigen ein gegenläufiges Muster.",
+ exp:"Beim Lesen und Rechtschreiben waren etwa doppelt so viele Jungen betroffen, beim Rechnen wurden Beeinträchtigungen dreimal häufiger bei Mädchen festgestellt."},
+{t:K1,s:"31–32",q:"Welche Aussagen zur Komorbidität von Lernstörungen treffen laut Kapitel 1 zu?",m:true,
+ o:[["ADHS tritt etwa viermal häufiger auf als bei Kindern ohne Lernstörungen.",1],["Bei ADHS steht die Unaufmerksamkeit im Vordergrund.",1],["Leistungsängste belasten das Arbeitsgedächtnis mit Sorgen und Selbstzweifeln.",1],["Depressive Symptome gehen der Lernstörung nachweislich immer voraus.",0],["Internalisierende Auffälligkeiten treten nicht häufiger auf als bei anderen Kindern.",0]],
+ tip:"Beim Zusammenhang mit Depressivität ist die Wirkrichtung offen.",
+ exp:"ADHS: ca. 20 % gegenüber 5 %, vor allem Unaufmerksamkeit. Sowohl externalisierende als auch internalisierende Auffälligkeiten sind erhöht. Wie Depressivität und Lernschwäche ursächlich zusammenhängen, ist nicht geklärt."},
+{t:K1,s:"35",q:"Ein Kind umgeht Lernaufgaben, und dadurch lassen Angst, Langeweile und Überforderung nach. Wie erklärt das Kapitel, dass das Meidungsverhalten zunimmt?",
+ o:[["Durch negative Verstärkung: Ein unangenehmer Zustand fällt weg.",1],["Durch positive Verstärkung: Das Kind erhält eine Belohnung.",0],["Durch indirekte Bestrafung: Eine Annehmlichkeit wird entzogen.",0],["Durch Löschung: Das Verhalten bleibt ohne jede Folge.",0]],
+ tip:"„Negativ“ meint hier das Wegfallen eines Reizes, nicht etwas Schlechtes.",
+ exp:"Weil unangenehme Gefühle nachlassen, wird das Meiden negativ verstärkt und tritt häufiger auf. So entsteht ein Teufelskreis, denn unterlassen wird gerade das, was den Leistungsproblemen entgegenwirken könnte."},
+{t:K1,s:"35–37",q:"„Der Unterricht schreitet voran, anfängliche Schwierigkeiten werden nicht behoben und wachsen sich allmählich aus.“ Welches Erklärungskonzept ist gemeint?",
+ o:[["Einschleichende Lernstörung (allmähliches Zurückbleiben)",1],["Überselektivität (willkürliche Informationsaufnahme)",0],["Mangelhafte Lernaktivität (wenig Planung und Strategien)",0],["Soziale Benachteiligung (geringe häusliche Anregung)",0]],
+ tip:"Achte auf den zeitlichen Verlauf.",
+ exp:"Beim allmählichen Zurückbleiben beginnt die Störung undramatisch. Überselektivität meint dagegen, dass Informationen willkürlich herausgegriffen und nicht eingeordnet werden."},
+{t:K1,s:"28–29",q:"Was empfiehlt die S3-Leitlinie zur Rechenstörung für die Intervention?",
+ o:[["Einzelsitzungen von 45 Minuten durch pädagogisch-therapeutisch ausgebildete Fachkräfte",1],["Gruppensitzungen von 90 Minuten durch die Klassenlehrkraft im regulären Unterricht",0],["Tägliche Übungen von 10 Minuten allein durch die Eltern",0],["Computertraining ohne Begleitung durch eine Fachkraft",0]],
+ tip:"Es geht um ein intensives, fachlich angeleitetes Setting.",
+ exp:"Empfohlen werden Einzelsitzungen (45 Minuten), angeleitet von ausgebildeten Fachkräften und ausgerichtet an den Symptomschwerpunkten. Bei Risikokindern soll schon in der Vorschulzeit begonnen werden."},
+// ── Kapitel 3 ──
+{t:K3,s:"57",q:"Wann liegt laut Kapitel 3 KEINE Rechenschwäche vor?",
+ o:[["Wenn die Grundrechenarten gut beherrscht werden, aber höhere mathematische Fertigkeiten fehlen",1],["Wenn die Rechenleistung unter Prozentrang 7 liegt, die Intelligenz aber durchschnittlich ist",0],["Wenn das Kind sehr viel mehr Zeit für Rechenaufgaben braucht als Gleichaltrige",0],["Wenn Basiskompetenzen fehlen, obwohl die Leseleistung im Normalbereich liegt",0]],
+ tip:"Das Defizit muss grundlegende Rechenfertigkeiten betreffen.",
+ exp:"Eine Rechenschwäche betrifft die grundlegenden Rechenfertigkeiten. Fehlen nur höhere mathematische Fertigkeiten, spricht man nicht davon."},
+{t:K3,s:"57–58",q:"Was versteht man unter „Akalkulie“?",
+ o:[["Eine erst im Erwachsenenalter erworbene Rechenschwäche, meist nach Hirnverletzungen",1],["Eine angeborene, schon im Kindergarten sicher feststellbare Rechenstörung",0],["Eine Rechenschwäche, die zusammen mit einer Lese-Rechtschreibstörung auftritt",0],["Eine ausgeprägte Angst vor Mathematikaufgaben und Prüfungen",0]],
+ tip:"Entwicklungsdyskalkulie und Akalkulie unterscheiden sich im Zeitpunkt der Entstehung.",
+ exp:"Akalkulie wird im Erwachsenenalter erworben, meist durch Hirnverletzungen oder raumfordernde Prozesse. Die Entwicklungsdyskalkulie zeigt sich dagegen typischerweise in der Grundschulzeit."},
+{t:K3,s:"58–59",q:"Welche Symptome sind typisch für Kinder mit Rechenstörungen?",m:true,
+ o:[["Sie rechnen zählend und behandeln jede Aufgabe als neues Zählproblem.",1],["Sie verstehen das Stellenwertsystem nicht.",1],["Sie können kaum zwischen Handlung, Bild, Text und Symbol wechseln.",1],["Sie nutzen früh Strategien wie Fastverdoppeln, verrechnen sich dabei aber.",0],["Sie verstehen Zahlbeziehungen gut, schreiben Ziffern aber unleserlich.",0]],
+ tip:"Es fehlen Einsicht in Strukturen und Rechenstrategien.",
+ exp:"Zählendes Rechnen, fehlende Einsicht in das Dezimalsystem, „sinnentleerter“ Umgang mit Symbolen und mangelnder Wechsel zwischen Darstellungsformen sind kennzeichnend."},
+{t:K3,s:"59",q:"Was ist mit dem „mentalen Zahlenstrahl“ gemeint?",
+ o:[["Zahlen werden innerlich als Positionen auf einer Geraden mit Abständen vorgestellt.",1],["Zahlen werden innerlich als Bilder einzelner Gegenstände, z. B. Äpfel, vorgestellt.",0],["Zahlen werden als auswendig gelernte Wortfolge ohne Größenbezug gespeichert.",0],["Zahlen werden an einem gezeichneten Strahl im Heft abgezählt.",0]],
+ tip:"Er erklärt, warum 19 „nahe bei 20“ liegt.",
+ exp:"Zahlen werden räumlich mit Abständen und Längenbeziehungen gedacht. Deshalb rechnen geübte Rechner:innen 38 + 19 als 38 + 20 − 1."},
+{t:K3,s:"60",q:"Auf „Jan hat 3 Murmeln, Silvie hat 5 Murmeln mehr. Wie viele hat Silvie?“ antwortet ein Kind: „5“. Welche Fähigkeit ist vor allem beeinträchtigt?",
+ o:[["Sprachrezeption bzw. Sprachverständnis",1],["Rechts-Links-Unterscheidung",0],["Merken von Zahlensätzen",0],["Feinmotorik beim Ziffernschreiben",0]],
+ tip:"Das Kind überhört die Bedeutung des Wortes „mehr“ in dieser Konstruktion.",
+ exp:"Relationale Begriffe wie „5 mehr als“ werden nicht genau verstanden. Das Beispiel steht in Tabelle 3.1 unter Sprachrezeption."},
+{t:K3,s:"64",q:"Ein Kind rechnet 35 + 24 = 77 und 16 + 15 = 67. Was zeigt die Fehleranalyse?",
+ o:[["Es addiert die Ziffern systematisch „von außen nach innen“.",1],["Es zieht den Übertrag ab, statt ihn zu addieren.",0],["Es verzählt sich bei jeder Aufgabe um eins.",0],["Es rät, denn die Lösungen folgen keinem Muster.",0]],
+ tip:"Rechne 3 + 4 und 5 + 2, dann 1 + 5 und 6 + 1.",
+ exp:"3 + 4 = 7 und 5 + 2 = 7 ergibt 77. Ebenso 1 + 5 = 6 und 6 + 1 = 7 ergibt 67. Die Arbeitshypothese der Fehleranalyse lautet: Kinder folgen bei ähnlichen Aufgaben gleichen Lösungsmustern."},
+{t:K3,s:"64–65",q:"Welche Beobachtung gehört zur KOGNITIVEN statt zur curricularen Ebene?",
+ o:[["„Das Kind invertiert Zahlen aufgrund einer schwachen Rechts-Links-Unterscheidung.“",1],["„Das Kind beherrscht das Einmaleins nicht.“",0],["„Das Kind zählt nicht in Zehnerschritten.“",0],["„Das Kind scheitert an Textaufgaben, kann aber schriftlich rechnen.“",0]],
+ tip:"Curricular heißt: Welcher Lernstoff fehlt? Kognitiv heißt: Welche Ursache wird vermutet?",
+ exp:"Auf der kognitiven Ebene werden Vermutungen über verursachende Faktoren angestellt. Sie müssen meist durch zusätzliche diagnostische Informationen erhärtet werden."},
+{t:K3,s:"65",q:"Welcher Teil des Arbeitsgedächtnisses ist für das Lösen von Mathematikaufgaben laut Kapitel 3 vor allem relevant?",
+ o:[["Das visuell-räumliche Arbeitsgedächtnis",1],["Das phonologische Arbeitsgedächtnis",0],["Der episodische Puffer",0],["Das sensorische Register",0]],
+ tip:"Denke an den vorgestellten Zahlenraum.",
+ exp:"Vor allem das visuell-räumliche Arbeitsgedächtnis ist relevant. Geprüft wird es z. B. mit Corsi-Block-Aufgaben oder der AGTB 5–12."},
+{t:K3,s:"68–69",q:"Welche Strategie nutzt ein Kind, das 54 − 19 als 54 − 20 + 1 rechnet?",
+ o:[["Sprungstrategie",1],["Ergänzungsstrategie",0],["Zehner-Einer-Strategie",0],["Fastverdoppeln",0]],
+ tip:"Es nutzt die Nähe der 9 zur 10 und springt erst zu weit.",
+ exp:"Sprungstrategie: 54 − 20 + 1. Ergänzungsstrategie: 41 − 38 über 38 + 3 = 41. Zehner-Einer-Strategie: 82 − 46 als 82 − 40 − 6."},
+{t:K3,s:"67",q:"Auf welchen drei Ebenen werden die Interventionsziele bei Rechenschwäche definiert?",
+ o:[["Curricular, kognitiv und emotional-motivational",1],["Präventiv, kurativ und rehabilitativ",0],["Enaktiv, ikonisch und symbolisch",0],["Schulisch, familiär und medizinisch",0]],
+ tip:"Lehrplan, Fähigkeiten und Gefühle bzw. Lernbereitschaft.",
+ exp:"Curriculare, kognitive und emotional-motivationale Ziele sind eng verzahnt und werden deshalb zeitlich parallel verfolgt."},
+{t:K3,s:"70",q:"Welche Rolle sollen Eltern in der Förderung rechenschwacher Kinder übernehmen?",m:true,
+ o:[["Nach genauer Anleitung beim Automatisieren mit dem Kind üben",1],["Für eine störungsfreie Lernumgebung sorgen",1],["Sorgfalt und Lernfortschritte belohnen",1],["Eigene, zusätzliche Rechenwege vermitteln",0],["Fehler in den Hausaufgaben verbessern",0]],
+ tip:"Fehler sind diagnostisch wertvoll, und verschiedene Rechenwege verwirren.",
+ exp:"Eltern unterstützen das Automatisieren und die Lernumgebung, mischen sich aber nicht in die eigentliche Förderung ein und verbessern keine Hausaufgaben. Fehler geben Hinweise für die weitere Förderung."},
+{t:K3,s:"71–72",q:"Was zeichnet nach Ise et al. (2012) wirksame Programme bei Rechenschwäche aus?",m:true,
+ o:[["Ausrichtung an den spezifischen Symptomen des Einzelfalls",1],["Anleitung durch therapeutisch geschultes Fachpersonal",1],["Ausreichend hoher Umfang und Dauer",1],["Gruppensetting statt Einzeltherapie",0],["Unspezifisches Training allgemeiner Denkfähigkeiten",0]],
+ tip:"Bei einer Rechenstörung ist ein bestimmtes Setting vorzuziehen.",
+ exp:"Wirksam sind symptombezogene, am Entwicklungsstand orientierte, fachlich angeleitete und ausreichend „dosierte“ Förderungen. Einzeltherapie ist einem Gruppensetting vorzuziehen."},
+// ── Kapitel 4 ──
+{t:K4,s:"76",q:"Wie zeigt sich eine Lesestörung typischerweise im Verlauf der Schulzeit?",
+ o:[["Anfangs sehr fehlerhaftes Lesen, später langsames, stockendes und mühevolles Lesen",1],["Anfangs langsames, aber fehlerfreies Lesen, später viele Auslassungen und Vertauschungen",0],["Anfangs unauffälliges Lesen, ab der Sekundarstufe plötzlich viele Lesefehler",0],["Durchgehend gleiche Fehler, die sich nur in der Häufigkeit unterscheiden",0]],
+ tip:"Von der Genauigkeit zur Geschwindigkeit.",
+ exp:"In den ersten Klassen werden Wörter oder Wortteile ausgelassen, ersetzt, verdreht oder hinzugefügt. In höheren Klassen fallen vor allem niedriges Tempo, Stocken und Startschwierigkeiten auf."},
+{t:K4,s:"77",q:"Welches Testkriterium hält die S3-Leitlinie von 2015 für die Diagnose einer Lese- oder Rechtschreibstörung für ausreichend?",
+ o:[["Mindestens eine Standardabweichung unter der Norm oder unter dem nach IQ erwarteten Niveau",1],["Mindestens zwei Standardabweichungen unter der Norm und zugleich unter dem nach IQ erwarteten Niveau",0],["Mindestens drei Standardabweichungen unter der Klassennorm, unabhängig vom IQ",0],["Kein Testkriterium, es genügt das Urteil der Klassenlehrkraft",0]],
+ tip:"Achte auf das „oder“ und die Zahl der Standardabweichungen.",
+ exp:"Alters- bzw. Klassennormdiskrepanz ODER IQ-Diskrepanz von mindestens einer Standardabweichung. Das entspricht einem Prozentrang von weniger als etwa 15."},
+{t:K4,s:"78",q:"Welche Aussagen zu Verbreitung und Verlauf von Lese- und Rechtschreibstörungen treffen zu?",m:true,
+ o:[["Jungen sind beim Lesen mindestens doppelt so häufig betroffen wie Mädchen.",1],["Etwa drei Viertel der Kinder mit Rechenstörung haben auch Probleme im Lesen und/oder Rechtschreiben.",1],["Die Schwierigkeiten sind über die Schulzeit sehr stabil.",1],["Die meisten betroffenen Kinder holen den Rückstand ohne Förderung bis Klasse 4 auf.",0],["Psychische Auffälligkeiten kommen bei Lesestörungen kaum vor.",0]],
+ tip:"Wie leicht verschwinden Leseprobleme von selbst?",
+ exp:"Nur sehr wenige Kinder überwinden größere Schwierigkeiten ohne intensive Intervention. 40 bis 60 % der Kinder und Jugendlichen mit Lesestörung entwickeln psychische Auffälligkeiten."},
+{t:K4,s:"79",q:"Was bezeichnet „phonologisches Rekodieren“?",
+ o:[["Das Übersetzen von Buchstabenfolgen in Lautfolgen und umgekehrt",1],["Das Zuordnen eines gelesenen Wortes zu seiner Bedeutung",0],["Das schnelle Benennen von Farben, Zahlen und Bildern",0],["Das Erkennen von Reimen und gleichen Anlauten",0]],
+ tip:"Es geht um das Umwandeln zwischen Schrift und Laut.",
+ exp:"Dauert das Rekodieren zu lange, sind die Anfangslaute am Wortende schon vergessen und die Lautsynthese misslingt."},
+{t:K4,s:"79",q:"Welche Rolle spielt die phonologische Bewusstheit laut Kapitel 4 in den höheren Klassen?",
+ o:[["Kaum noch eine Rolle für die Leseentwicklung",1],["Eine wachsende Rolle, weil Texte länger werden",0],["Die wichtigste Rolle für das Leseverständnis",0],["Nur noch eine Rolle für die Rechenleistung",0]],
+ tip:"Im Erstleseunterricht wird sie intensiv eingeübt.",
+ exp:"Sie ist eine wichtige Vorläuferfertigkeit für den Erstleseunterricht. Für die weitere Leseentwicklung in höheren Klassen spielt sie kaum mehr eine Rolle."},
+{t:K4,s:"80",q:"Wie bewertet Kapitel 4 die Hypothese einer Störung des magnozellulären Systems?",
+ o:[["Sie trifft vermutlich nur auf eine Untergruppe der Kinder zu.",1],["Sie gilt als Hauptursache der meisten Leseschwierigkeiten.",0],["Sie ist widerlegt, weil visuelle Prozesse beim Lesen keine Rolle spielen.",0],["Sie erklärt nur Rechtschreib-, aber keine Leseprobleme.",0]],
+ tip:"Die Hypothese betrifft schnell wechselnde visuelle Reize.",
+ exp:"Das magnozelluläre System verarbeitet rasch wechselnde visuelle Reize. Nach heutigem Kenntnisstand gilt die Erklärung nur für eine Untergruppe."},
+{t:K4,s:"81–82",q:"Ab wann ist die Diagnostik mit standardisierten Lese- und Rechtschreibtests möglich?",
+ o:[["Ab dem Ende der 1. Klasse",1],["Ab etwa zehn Wochen nach Schulbeginn",0],["Ab dem letzten Kindergartenjahr",0],["Ab dem Ende der 3. Klasse",0]],
+ tip:"Vorher nutzt man Verfahren, die sich am Leselehrgang orientieren.",
+ exp:"Standardisierte Tests gibt es ab Ende der 1. Klasse. Nach etwa zehn Wochen bzw. acht Buchstaben kann aber schon ein am Leselehrgang orientiertes Verfahren eingesetzt werden."},
+{t:K4,s:"84",q:"Warum eignen sich Pseudowörter wie „liramo“ für Diagnostik und Übung?",
+ o:[["Kinder können sie nicht auswendig kennen und müssen sie wirklich erlesen.",1],["Kinder finden sie lustig und sind deshalb motivierter als bei echten Wörtern.",0],["Kinder erweitern damit ihren aktiven Wortschatz.",0],["Kinder üben damit Rechtschreibregeln wie die Konsonantenverdopplung.",0]],
+ tip:"Welche Umgehungsstrategie wird ausgeschlossen?",
+ exp:"Manche Kinder verschleiern Schwierigkeiten, indem sie Wörter auswendig lernen. Bei bedeutungslosen, aber aussprechbaren Buchstabenfolgen geht das nicht."},
+{t:K4,s:"85–86",q:"Für wen eignet sich das „Marburger Rechtschreibtraining“?",
+ o:[["Für Kinder, die einfache Laut-Buchstaben-Zuordnungen beherrschen, aber Rechtschreibregeln nicht anwenden können",1],["Für Kinder der 1. Klasse, die noch keine gefestigten Laut-Buchstaben-Zuordnungen haben",0],["Für Vorschulkinder mit Defiziten in der phonologischen Bewusstheit",0],["Für erwachsene Analphabet:innen, die Lautgebärden zum Lesenlernen brauchen",0]],
+ tip:"Das Training vermittelt Regelwissen und setzt etwas voraus.",
+ exp:"Regeln werden mit Visualisierungshilfen und Entscheidungsbäumen eingeübt. Für die 1. Klasse eignet es sich nicht. Lautgebärden und die Eignung für erwachsene Analphabet:innen gehören zum Kieler Leseaufbau."},
+{t:K4,s:"84",q:"Welche Priorität setzt Kapitel 4 bei der Förderung?",
+ o:[["Leseförderung hat Vorrang vor Schreibförderung.",1],["Schreibförderung hat Vorrang vor Leseförderung.",0],["Wahrnehmungstraining hat Vorrang vor beiden.",0],["Regelwissen hat Vorrang vor lauttreuem Lesen.",0]],
+ tip:"Was bremst das andere aus, wenn es verzögert ist?",
+ exp:"Verzögerungen im Lesen erhöhen die Gefahr, dass das Kind auch im Rechtschreiben zurückbleibt. Deshalb gilt der Leseförderung die erste Priorität."},
+// ── Kapitel 9 ──
+{t:K9,s:"156",q:"Welche Fähigkeiten gehören zur phonologischen Bewusstheit im ENGEREN Sinne?",m:true,
+ o:[["Den Anlaut eines Wortes erkennen",1],["Ein Wort in seine einzelnen Laute zerlegen",1],["Einzelne Laute zu einem Wort verbinden",1],["Reime erkennen",0],["Wörter in Silben gliedern",0]],
+ tip:"Eng = kleinste Einheiten.",
+ exp:"Im engeren Sinne geht es um einzelne Laute (Phoneme), im weiteren Sinne um größere Einheiten wie Wörter, Silben und Reime."},
+{t:K9,s:"157",q:"Wann bildet sich die phonologische Bewusstheit im engeren Sinne laut Kapitel 9 aus?",
+ o:[["Erst allmählich im Zuge des Erstleseunterrichts ab Schulbeginn",1],["Bereits vollständig bis zum dritten Lebensjahr",0],["Erst nach Abschluss der Grundschulzeit",0],["Zeitgleich mit den ersten gesprochenen Wörtern",0]],
+ tip:"Sie hängt eng mit dem Lesenlernen zusammen.",
+ exp:"Beim Lesenlernen richtet das Kind seine Aufmerksamkeit erstmals bewusst auf die kleinen Einheiten der Sprache."},
+{t:K9,s:"160–162",q:"In welcher Reihenfolge sind die Übungseinheiten von „Hören, lauschen, lernen I“ aufgebaut?",
+ o:[["Lauschspiele – Reimen – Sätze und Wörter – Silben – Anlaute – Laute",1],["Laute – Anlaute – Silben – Sätze und Wörter – Reimen – Lauschspiele",0],["Lauschspiele – Anlaute – Laute – Silben – Reimen – Sätze und Wörter",0],["Reimen – Buchstaben – Silben – Anlaute – Wörter – Lauschspiele",0]],
+ tip:"Von großen zu immer kleineren Einheiten. Buchstaben kommen noch nicht vor.",
+ exp:"Das Programm geht vom genauen Hinhören über Reime, Wörter und Silben bis zum einzelnen Laut. Der hierarchische Aufbau ist unbedingt einzuhalten."},
+{t:K9,s:"160–162",q:"Welche Angaben zu Dauer und Umfang der Würzburger Trainingsprogramme stimmen?",m:true,
+ o:[["HLL I umfasst allein durchgeführt 20 Wochen.",1],["In Kombination werden HLL I und HLL II je zehn Wochen durchgeführt.",1],["Geübt wird täglich zehn bis 15 Minuten.",1],["Geübt wird einmal pro Woche 60 Minuten.",0],["HLL II behandelt alle Buchstaben des Alphabets.",0]],
+ tip:"Kurz, aber täglich. Bei HLL II geht es um das Prinzip, nicht um Vollständigkeit.",
+ exp:"Beide Varianten dauern insgesamt 20 Wochen. HLL II behandelt nur zwölf in Klasse 1 besonders häufige Buchstaben (A, E, M, I, O, R, U, S, L, B, T, N)."},
+{t:K9,s:"161",q:"Warum beginnen die Übungen zu Anlauten mit Vokalen und dehnbaren Lauten wie /m/, /s/ und /r/?",
+ o:[["Sie sind leichter zu erkennen und zu isolieren als Plosivlaute.",1],["Sie kommen in deutschen Wörtern nur am Wortanfang vor.",0],["Sie entsprechen den ersten Buchstaben des Alphabets.",0],["Sie müssen im Gegensatz zu Plosivlauten nicht gesprochen werden.",0]],
+ tip:"Versuche, /p/ so lange zu halten wie /m/.",
+ exp:"Laute werden koartikuliert und sind schwer zu isolieren. Dehnbare Laute lassen sich leichter hervorheben (Nnnn-adel). Plosivlaute wie /p/, /k/, /t/ folgen später."},
+{t:K9,s:"158",q:"Für welche Kinder sind die Würzburger Trainingsprogramme laut Kapitel 9 geeignet?",m:true,
+ o:[["Vorschulkinder im letzten Halbjahr der Kindergartenzeit",1],["Kinder mit Migrationshintergrund, meist mit langsamerem Tempo",1],["Kinder in Sprachheilkindergärten, bei angepasstem Tempo",1],["Dreijährige zur möglichst frühen Vorbereitung",0],["Kinder mit Sprechstörungen als Ersatz für eine Sprachtherapie",0]],
+ tip:"Wesentlich jüngere Kinder werden überfordert, und ein Training ersetzt keine Behandlung.",
+ exp:"Auch „Kann-Kinder“ und ganze Vorschulgruppen kommen infrage. Bei Sprechstörungen kann das Training helfen, ersetzt aber keine sprachtherapeutische Behandlung."},
+{t:K9,s:"164",q:"Unter welcher Bedingung wurden mit den Würzburger Programmen die größten Erfolge erzielt?",
+ o:[["Bei Kombination mit einem Training der Buchstaben-Laut-Zuordnung",1],["Bei Durchführung erst nach der Einschulung",0],["Bei alleiniger Durchführung durch die Eltern",0],["Bei Kombination mit einem allgemeinen Wahrnehmungstraining",0]],
+ tip:"HLL I plus …?",
+ exp:"Die Kombination aus phonologischer Bewusstheit (HLL I) und Buchstaben-Laut-Zuordnung (HLL II) war am wirksamsten."},
+{t:K9,s:"164–165",q:"Neuere Studien finden nur noch mäßige Wirkungen der Trainings auf das Lesen und Schreiben. Welche Gründe nennt Kapitel 9?",m:true,
+ o:[["Bessere Sprachförderung in den Kindergärten verringert den Vorsprung.",1],["Der Erstleseunterricht hat sich verbessert.",1],["Trainings werden oft nicht getreu dem Manual umgesetzt.",1],["Phonologische Bewusstheit lässt sich grundsätzlich nicht trainieren.",0],["Die Trainings wirken nur bei Kindern ohne Risiko.",0]],
+ tip:"Zwei Faktoren: bessere Vergleichsgruppen und mangelnde Umsetzungstreue.",
+ exp:"Positive Effekte auf die phonologische Bewusstheit selbst werden weiterhin gefunden. Wo diese stark ausfielen, zeigten sich auch Transfereffekte, z. B. auf das Rechtschreiben."},
+{t:K9,s:"159",q:"Wozu dient das LRS-Screening „Laute, Reime, Sprache“?",
+ o:[["Risikokinder im letzten Kindergartenjahr frühzeitig zu erkennen",1],["Lesestörungen am Ende der 2. Klasse zu diagnostizieren",0],["Die Intelligenz von Vorschulkindern zu bestimmen",0],["Den Lernfortschritt von Woche zu Woche zu messen",0]],
+ tip:"Es gilt als Nachfolger des Bielefelder Screenings (BISC).",
+ exp:"Es erfasst phonologische Informationsverarbeitung und linguistische Kompetenzen. Die Aufgaben sind überwiegend leicht, weil es Risikokinder herausfiltern soll."},
+{t:K9,s:"165–166",q:"Was machen PHONIT und Lautarium anders als reine Trainings der phonologischen Bewusstheit?",
+ o:[["Sie trainieren schriftsprachliche Leistungen gezielt mit.",1],["Sie verzichten ganz auf Übungen mit einzelnen Lauten.",0],["Sie richten sich ausschließlich an Vorschulkinder.",0],["Sie setzen allein auf stilles Lesen ganzer Bücher.",0]],
+ tip:"Der Transfer wird nicht abgewartet, sondern direkt angebahnt.",
+ exp:"PHONIT (Klassen 1 bis 3) verbindet phonologische Bewusstheit im engeren Sinne direkt mit dem Rechtschreiben. Das computerbasierte Lautarium folgt der gleichen Logik."},
+// ── Kapitel 10 ──
+{t:K10,s:"170–171",q:"Welche drei Förderansätze unterscheidet Kapitel 10?",
+ o:[["Präventive Konzepte, begleitende Maßnahmen zum Erstlesen, Methoden zur Leseflüssigkeit",1],["Lautleseverfahren, Vielleseverfahren, computergestützte Verfahren",0],["Logografische, alphabetische und orthografische Förderung",0],["Einzelförderung, Kleingruppenförderung, Förderung im Klassenverband",0]],
+ tip:"Geordnet nach dem Fertigkeitsniveau der Kinder.",
+ exp:"Prävention (phonologische Bewusstheit), begleitende Förderung im Erstleseunterricht (Buchstaben-Laut-Verbindungen, Zusammenlauten) und Erhöhung von Geläufigkeit und Geschwindigkeit."},
+{t:K10,s:"171",q:"Was ist ein „Sichtwortschatz“?",
+ o:[["Alle Wörter, die ein Kind innerhalb einer Sekunde lesen kann",1],["Alle Wörter, deren Bedeutung ein Kind erklären kann",0],["Alle Wörter, die im Klassenzimmer sichtbar aushängen",0],["Alle Wörter, die ein Kind fehlerfrei schreiben kann",0]],
+ tip:"Diese Wörter müssen nicht mehr erlesen werden.",
+ exp:"Er umfasst sofort erkannte Wörter. Ziel ist, ihn auf den Großteil der häufigen Wörter auszuweiten und die Worterkennung zu automatisieren."},
+{t:K10,s:"173",q:"Wie funktioniert die „Silbentreppe“?",
+ o:[["An einen Konsonanten werden verschiedene Vokale angehängt, die Silben werden vorwärts und rückwärts gelesen.",1],["Das Kind setzt bei jeder Silbe einen Schritt und schwingt dabei mit den Armen.",0],["Unter die geschriebenen Wörter werden Bögen für jede Silbe eingetragen.",0],["Wortkarten werden Schritt für Schritt immer kürzer gezeigt, bis das Kind die Wörter sofort erkennt.",0]],
+ tip:"Ma, me, mi, mo, mu …",
+ exp:"Die anderen Optionen beschreiben das Silbenschreiten, die Silbenbögen (beides bei Reuter-Liehr) und die Blitzkarten."},
+{t:K10,s:"176",q:"Wie wird mit „Blitzkarten“ geübt?",
+ o:[["Wörter werden immer kürzer gezeigt, bis auf knapp eine Sekunde.",1],["Wörter werden immer länger gezeigt, damit genauer gelesen wird.",0],["Buchstaben werden mit Lautgebärden verbunden.",0],["Bilder werden nach gleichen Anlauten sortiert.",0]],
+ tip:"Der Name verrät das Tempo.",
+ exp:"Gruppen von fünf bis zehn Wörtern werden immer schneller benannt. So lernt das Kind, größere Einheiten statt einzelner Buchstaben zu erfassen."},
+{t:K10,s:"176",q:"Warum empfiehlt Kapitel 10 zusätzlich zum Üben einzelner Wörter das wiederholte Lesen von Texten?",
+ o:[["Weil Fortschritte bei einzelnen Wörtern kaum auf andere Wörter übertragen werden",1],["Weil einzelne Wörter keine Buchstaben-Laut-Zuordnung erfordern",0],["Weil Texte weniger Übungszeit brauchen als Wortlisten",0],["Weil wiederholtes Lesen die Motivation überflüssig macht",0]],
+ tip:"Stichwort Transfer.",
+ exp:"Der Tempogewinn bleibt meist auf die geübten Wörter beschränkt. Deshalb wird auch an verbundenen Texten geübt, wie im Fallbeispiel Lea."},
+{t:K10,s:"178",q:"Wie läuft das „Paarweise Lesen“ nach Topping et al. ab?",m:true,
+ o:[["Ein lesestärkeres Kind liest mit einem leseschwächeren.",1],["Gelesen wird dreimal pro Woche je eine halbe Stunde.",1],["Bei Fehlern hat das Kind mindestens vier Sekunden Zeit zur Selbstkorrektur.",1],["Beide Kinder sollen möglichst gleich schwach lesen.",0],["Über den Inhalt wird bewusst nicht gesprochen.",0]],
+ tip:"Tutor:in und Tutand:in.",
+ exp:"Die Übungsdauer beträgt mindestens acht Wochen. Gemeinsames lautes Lesen und Vorlesen wechseln sich ab, und die Kinder sprechen auch über den Inhalt."},
+{t:K10,s:"178",q:"Wie sollen Eltern beim gemeinsamen Lesen auf Lesefehler reagieren?",
+ o:[["Unterstützend, unaufwendig und unmittelbar",1],["Kritisch, ausführlich und unmittelbar",0],["Gar nicht, damit der Lesefluss erhalten bleibt",0],["Erst nach dem Lesen mit einer Fehlerliste",0]],
+ tip:"Der Lesefluss soll möglichst wenig gestört werden.",
+ exp:"Unterstützend statt kritisierend, unaufwendig statt ausufernd, unmittelbar statt verzögert. Sonst verliert das Kind leicht die Lust am Lesen."},
+{t:K10,s:"179–180",q:"Welche Aussagen zur Wirksamkeit der Leseförderung stimmen?",m:true,
+ o:[["Trainings direkt am Lesevorgang sind besonders erfolgversprechend.",1],["Allgemeine Trainings von Wahrnehmungsfunktionen haben sich als unwirksam erwiesen.",1],["Mindestens 20 bis 30 Übungseinheiten sind nötig.",1],["Fortschritte in der Lesesicherheit erhöhen zwingend auch die Lesegeschwindigkeit.",0],["Der Erfolg hängt vor allem von der Intelligenz des Kindes ab.",0]],
+ tip:"Sicherheit und Geschwindigkeit sind verschiedene Dinge.",
+ exp:"Der Erfolg ist von der Intelligenz unabhängig, und mehr Lesesicherheit führt nicht automatisch zu mehr Tempo. Weil Effekte nachlassen, werden Auffrischungssitzungen empfohlen."},
+{t:K10,s:"173",q:"Welche Eigenschaft des deutschen Schriftsystems nutzen Lehrgänge für den Erstleseunterricht?",
+ o:[["Die hohe Regelmäßigkeit der Buchstaben-Laut-Zuordnungen",1],["Die geringe Zahl zusammengesetzter Wörter",0],["Die Großschreibung aller Wortarten",0],["Die einheitliche Silbenzahl häufiger Wörter",0]],
+ tip:"Im Englischen ist das anders.",
+ exp:"Ausnahmen beschränken sich meist auf Fremdwörter. Anfangs sollten nur Wörter mit bekannten Zuordnungen verwendet werden."},
+{t:K10,s:"173–174",q:"Was kennzeichnet das Programm „Reading Recovery“?",
+ o:[["Tägliche 30-minütige Einzelförderung durch eine Fachkraft in Klasse 1",1],["Wöchentliche Gruppenförderung durch Mitschüler:innen in Klasse 4",0],["Stille Lesezeit für die ganze Klasse mit Belohnungspunkten",0],["Ein Hörspieltraining für den Kindergarten",0]],
+ tip:"Früh, intensiv, eins zu eins.",
+ exp:"Rückstände sollen in drei bis vier Monaten ausgeglichen werden. Langfristige Verbesserungen sind aber nicht selbstverständlich."},
+// ── Kapitel 12 ──
+{t:K12,s:"201",q:"Welche vier Lesestrategien werden beim reziproken Lehren vermittelt?",
+ o:[["Klären, Fragen, Zusammenfassen, Vorhersagen",1],["Überfliegen, Markieren, Exzerpieren, Auswendiglernen",0],["Lautieren, Silbieren, Dekodieren, Betonen",0],["Planen, Schreiben, Überarbeiten, Präsentieren",0]],
+ tip:"Eine Strategie blickt nach vorn auf den nächsten Abschnitt.",
+ exp:"Unklarheiten beseitigen, Fragen stellen, zusammenfassen und vorhersagen. Palincsar und Brown leiteten sie aus dem Vorgehen guter Leser:innen ab."},
+{t:K12,s:"201",q:"Was macht die Methode „reziprok“?",
+ o:[["Die Kinder übernehmen abschnittsweise wechselnd die Rolle der Gruppenlehrkraft.",1],["Jeder Text wird zuerst vorwärts und dann rückwärts gelesen.",0],["Trainerin und Klassenlehrkraft wechseln sich wöchentlich ab.",0],["Jedes Kind korrigiert schriftlich die Aufgaben eines anderen Kindes.",0]],
+ tip:"Wer lehrt hier wen?",
+ exp:"Für jeden Abschnitt leitet ein anderes Kind die Gruppe, wählt aus, wer welche Strategie anwendet, und gibt Rückmeldung."},
+{t:K12,s:"202",q:"Welche Voraussetzungen sollten Kinder für das reziproke Lehren mitbringen?",m:true,
+ o:[["Flüssiges Lesen",1],["Einen angemessenen Wortschatz",1],["Überdurchschnittliche Intelligenz",0],["Sichere Rechtschreibung",0],["Vorerfahrung als Tutor:in",0]],
+ tip:"Es geht um Leseverständnis. Was muss vorher schon klappen?",
+ exp:"Rückstände in grundlegenden Lesefähigkeiten sollten vorab aufgeholt werden. Umsetzbar ist die Methode ab Klasse 3."},
+{t:K12,s:"203",q:"In welchen drei Schritten wird jede Strategie eingeführt?",
+ o:[["Erklären – kognitiv modellieren – üben",1],["Üben – testen – benoten",0],["Vorlesen – abschreiben – nacherzählen",0],["Fragen – vorhersagen – klären",0]],
+ tip:"Erst verstehen, dann zusehen, dann selbst machen.",
+ exp:"Die Trainerin erklärt Bedeutung und Nutzen, macht die Anwendung laut denkend vor, und dann erproben alle Kinder die Strategie."},
+{t:K12,s:"204",q:"Ein Kind versteht ein Wort nicht. Was soll es beim „Klären“ zuerst tun?",
+ o:[["Das Wort und den Satz, in dem es steht, nochmals lesen",1],["Die Trainerin um eine Erklärung bitten",0],["Das Wort überspringen und weiterlesen",0],["Das Wort in einem Wörterbuch nachschlagen",0]],
+ tip:"Hilfe von außen kommt ganz zum Schluss.",
+ exp:"Erst Wort und Satz nochmals lesen, dann an anderen Stellen des Abschnitts nach Hinweisen suchen, erst danach um Hilfe bitten."},
+{t:K12,s:"205",q:"Wie erstellen die Kinder eine Zusammenfassung?",
+ o:[["Hauptperson oder -sache nennen, Wichtigstes in eigenen Worten wiedergeben, in einem Satz verbinden",1],["Den ersten und letzten Satz des Abschnitts wörtlich übernehmen und verbinden",0],["Alle Einzelheiten der Reihe nach in Stichpunkten aufschreiben",0],["Die Überschrift umformulieren und eine Vermutung zum nächsten Abschnitt ergänzen",0]],
+ tip:"Drei Schritte, am Ende steht genau ein Satz.",
+ exp:"Die Zusammenfassung soll den Kerngedanken knapp und in eigenen Worten herausarbeiten."},
+{t:K12,s:"206",q:"Welche Aufgaben hat das Kind in der Rolle der Gruppenlehrkraft?",m:true,
+ o:[["Bestimmen, wer den Abschnitt laut vorliest",1],["Zur Anwendung einer Strategie auffordern",1],["Rückmeldung und Verbesserungshinweise geben",1],["Noten für die Beiträge vergeben",0],["Alle Strategien selbst ausführen, während die anderen zuhören",0]],
+ tip:"Es steuert, gibt Rückmeldung und macht notfalls vor.",
+ exp:"Bei größeren Schwierigkeiten macht es die Strategie nochmals laut denkend vor. Am Ende bestimmt es die nächste Gruppenlehrkraft."},
+{t:K12,s:"208",q:"Was tut die Trainerin ab der vierten Stunde vor allem?",
+ o:[["Sie zieht sich zurück, beobachtet und greift bei Fehlern oder Bitten um Hilfe ein.",1],["Sie leitet weiterhin jeden Abschnitt selbst und lässt die Kinder zuhören.",0],["Sie verlässt den Raum, damit die Gruppe völlig ungestört arbeitet.",0],["Sie führt pro Stunde eine weitere neue Lesestrategie ein.",0]],
+ tip:"Verantwortung geht schrittweise auf die Kinder über.",
+ exp:"Die Unterstützung wird ausgeblendet. Lernfortschritte werden über ein regelmäßiges Leseverständnisquiz und Diagramme sichtbar gemacht."},
+{t:K12,s:"209",q:"Wie sollten Lesegruppen im Klassenverband zusammengesetzt sein?",
+ o:[["Vier bis sechs Kinder, leistungsheterogen",1],["Vier bis sechs Kinder, leistungshomogen",0],["Zwei Kinder mit gleichem Leseniveau",0],["Acht bis zehn Kinder, nach Freundschaft",0]],
+ tip:"Stärkere Kinder können Modell sein und profitieren selbst.",
+ exp:"Lesestärkere Kinder werden zum Modell und vertiefen durch Vormachen und Erklären ihr eigenes Wissen über gutes Lesen."},
+{t:K12,s:"210",q:"Was fanden Rosenshine und Meister (1994) in ihrer Metaanalyse zum reziproken Lehren?",
+ o:[["Stärkere Effekte bei schul- und alltagsnahen Aufgaben (d = 0.88) als bei standardisierten Tests (d = 0.32)",1],["Stärkere Effekte bei standardisierten Tests (d = 0.88) als bei schul- und alltagsnahen Aufgaben (d = 0.32)",0],["Gleich starke Effekte bei beiden Aufgabenarten (jeweils d = 0.60)",0],["Keine Überlegenheit gegenüber unterrichtsüblicher Leseförderung",0]],
+ tip:"Je näher am Geübten, desto größer der Effekt.",
+ exp:"In beiden Fällen war die Methode unterrichtsüblicher Leseförderung überlegen. Als stärkste Wirkkomponenten vermuteten sie Fragenstellen und Zusammenfassen."},
+{t:K12,s:"211",q:"Wovon hängt der Zugewinn im Leseverständnis in den Gruppen letztlich vor allem ab?",
+ o:[["Davon, wie gut die Rolle der Gruppenlehrkraft mit informativen Rückmeldungen ausgefüllt wird",1],["Davon, wie viele verschiedene Texte aus unterschiedlichen Sachgebieten pro Sitzung gelesen werden",0],["Davon, dass immer das lesestärkste Kind die Gruppe leitet",0],["Davon, dass die Trainerin jede Rückmeldung selbst übernimmt",0]],
+ tip:"Es kommt auf die Qualität der Zusammenarbeit an.",
+ exp:"Je besser die Aufgabe als Gruppenlehrkraft gelingt, desto höher sind die Zugewinne für alle Kinder (Schünemann et al., 2017)."},
+// ── Kapitel 16 ──
+{t:K16,s:"256–258",q:"Welche Zuordnung der Ebenen im Modell der Zahl-Größen-Verknüpfung stimmt?",
+ o:[["1: Zahlwörter ohne Größenbezug – 2: Zahlen mit Größen verknüpft – 3: Zahlen mit Größenrelationen verknüpft",1],["1: Zahlen mit Größen verknüpft – 2: Zahlwörter ohne Größenbezug – 3: schriftliches Rechnen",0],["1: Zahlen mit Größenrelationen verknüpft – 2: Zahlen mit Größen verknüpft – 3: Zahlwörter ohne Größenbezug",0],["1: Schreiben von Ziffern – 2: Auswendiglernen des Einmaleins – 3: Lösen von Textaufgaben",0]],
+ tip:"Vom Aufsagen über das Verstehen einer Zahl zu Beziehungen zwischen Zahlen.",
+ exp:"Ebene 1: Basisfertigkeiten. Ebene 2: einfaches Zahlverständnis. Ebene 3: tiefes Zahlverständnis."},
+{t:K16,s:"256",q:"Ein Kind tippt „eins, zwei, drei“ an den Fingern ab und meint mit „drei“ nur den Mittelfinger. Auf welcher Ebene befindet es sich?",
+ o:[["Ebene 1: Basisfertigkeiten",1],["Ebene 2a: unpräzise Größenrepräsentation",0],["Ebene 2b: präzise Größenrepräsentation",0],["Ebene 3: tiefes Zahlverständnis",0]],
+ tip:"Steht das Zahlwort schon für eine Menge?",
+ exp:"Das Kind kennt die Zahlwortfolge, verbindet „drei“ aber noch nicht mit allen drei Fingern. Der Größenbezug fehlt."},
+{t:K16,s:"257–258",q:"Ein Kind weiß, dass „hundert“ sehr viel ist, kann 15 und 16 aber nicht der Größe nach unterscheiden. Welche Phase ist das?",
+ o:[["Unpräzise Größenrepräsentation (Ebene 2a)",1],["Präzise Größenrepräsentation (Ebene 2b)",0],["Zahlwörter ohne Größenbezug (Ebene 1)",0],["Zahldifferenzen (Ebene 3)",0]],
+ tip:"Grobe Kategorien: wenig, viel, sehr viel.",
+ exp:"Ab etwa drei Jahren werden Zahlwörter groben Mengenbegriffen zugeordnet. Nahe beieinander liegende Zahlen lassen sich so noch nicht unterscheiden."},
+{t:K16,s:"258",q:"Welche Einsichten gehören zu Ebene 3, dem tiefen Zahlverständnis?",m:true,
+ o:[["Eine Zahl lässt sich in kleinere Zahlen zerlegen und wieder zusammensetzen.",1],["Der Unterschied zwischen zwei Zahlen ist selbst wieder eine Zahl.",1],["Die Zahlwörter folgen in fester Reihenfolge aufeinander.",0],["„Zwanzig“ bedeutet „viel“.",0],["Zu jedem Zahlwort gehört eine exakte Anzahl.",0]],
+ tip:"Es geht um Beziehungen zwischen Zahlen.",
+ exp:"Zerlegung und Zahldifferenzen gehören zu Ebene 3. Zahlenfolge ist Ebene 1, „viel“ Ebene 2a und Kardinalverständnis Ebene 2b."},
+{t:K16,s:"256",q:"An welchen vier Prinzipien orientiert sich die Förderung mit MZZ?",m:true,
+ o:[["Inhaltsspezifische Förderung",1],["Systematischer, entwicklungsorientierter Kompetenzaufbau",1],["Ressourcenorientierte Förderung",1],["Fokussierung der Aufmerksamkeit",1],["Freies Entdecken ohne Anleitung",0],["Training allgemeiner Denkfähigkeiten",0]],
+ tip:"Zwei Optionen widersprechen einem klar mathematischen, angeleiteten Programm.",
+ exp:"MZZ zielt unmittelbar auf mathematische Inhalte, baut Kompetenzen geordnet auf, schont das Arbeitsgedächtnis und lässt Nebensächliches weg."},
+{t:K16,s:"260",q:"Welchen Umfang hat das Förderprogramm MZZ?",
+ o:[["24 halbstündige Sitzungen in acht Wochen",1],["57 Sprachspiele in 20 Wochen",0],["60 einstündige Sitzungen in einem Schuljahr",0],["16 Sitzungen in vier Wochen",0]],
+ tip:"Drei Sitzungen pro Woche.",
+ exp:"Drei halbstündige Sitzungen pro Woche. Entscheidend ist aber der Lernfortschritt: Neue Aufgaben kommen erst, wenn das Lernziel sicher erreicht ist."},
+{t:K16,s:"261–263",q:"Welche drei Förderschwerpunkte hat MZZ?",
+ o:[["Größenrepräsentation von Zahlen – Größenordnung der Zahlen – Teil-Ganzes-Beziehungen und Differenzen",1],["Addition und Subtraktion – Multiplikation und Division – Textaufgaben",0],["Sicheres Zählen bis 20 – Kopfrechnen im Zahlenraum bis 100 – schriftliches Rechnen bis 1000",0],["Kopfgeometrie – Automatisierung – Motivation",0]],
+ tip:"Sie folgen den Kompetenzebenen, nicht den Rechenarten.",
+ exp:"Die Schwerpunkte umfassen 6, 12 und 6 Sitzungen. Der mittlere, die Größenordnung der Zahlen, ist der umfangreichste."},
+{t:K16,s:"261",q:"Warum verwendet MZZ für alle Zahlen die gleichen Materialien, z. B. blaue Chips?",
+ o:[["Damit eine größere Zahl auch „sichtbar mehr“ ist",1],["Damit die Kinder nach Farben sortieren lernen",0],["Damit weniger Material gekauft werden muss",0],["Damit die Kinder schneller abzählen können",0]],
+ tip:"Anzahl und Ausdehnung sollen zusammenpassen.",
+ exp:"Die Anzahl entspricht der Ausdehnung bzw. dem Volumen der Menge. So tritt das Wesentliche, die Größe, klar hervor."},
+{t:K16,s:"258",q:"Welche Aussage zur Entwicklung des Zahlverständnisses ist richtig?",
+ o:[["Ein Kind kann sich je nach Zahlenraum und Darstellungsform gleichzeitig auf verschiedenen Ebenen befinden.",1],["Ein Kind erreicht eine neue Ebene immer für alle Zahlenräume und Darstellungsformen gleichzeitig.",0],["Rückstände im Zahlverständnis wachsen sich mit dem Schuleintritt in der Regel von selbst aus.",0],["Die Ebenen gelten nur für Ziffern, nicht für gesprochene Zahlwörter.",0]],
+ tip:"Ein Kind kann „acht“ verstehen, ohne die Ziffer 8 zu kennen.",
+ exp:"Zahlwörter, Ziffern, Material und Bilder werden nicht zwangsläufig zeitgleich beherrscht, und kleine Zahlenräume früher als große. Rückstände bleiben ohne Förderung oft bestehen."},
+{t:K16,s:"264–265",q:"Welche Befunde zur Wirksamkeit von MZZ nennt Kapitel 16?",m:true,
+ o:[["Risikokinder im Kindergarten profitierten besonders.",1],["Direkte Instruktion war einer rein peer-gestützten Förderung überlegen.",1],["Auch die in den Unterricht integrierte Förderung war wirksam.",1],["Ein allgemeines Denktraining war ebenso wirksam wie MZZ.",0],["Bei Kindern mit Förderschwerpunkt Lernen zeigte sich keine Wirkung.",0]],
+ tip:"Inhaltsspezifisch schlägt unspezifisch.",
+ exp:"MZZ-Kinder verbesserten sich stärker als Kinder mit Denktraining oder anderer mathematischer Förderung. Kinder mit Förderschwerpunkt Lernen profitierten zumindest kurzfristig."},
+// ══ Zusatzkapitel (nicht auf der Prüfungsliteraturliste Frühjahr 2027) ══
+{t:"Kap. 2 · Underachievement",s:"42–43",q:"Was kennzeichnet typische Underachiever?",
+ o:[["Überdurchschnittliche Begabung bei höchstens durchschnittlichen Schulleistungen",1],["Durchschnittliche Begabung bei überdurchschnittlichen Schulleistungen",0],["Unterdurchschnittliche Begabung bei unterdurchschnittlichen Schulleistungen",0],["Überdurchschnittliche Begabung bei sehr guten Schulleistungen",0]],
+ tip:"Sie schöpfen ihr Potenzial nicht aus.",exp:"Weder ICD-10 noch DSM-5 führen Underachievement als eigenständige Lernstörung. In der ICD-10 wird es über den Zusatzkode Z55.3 erfasst."},
+{t:"Kap. 2 · Underachievement",s:"45–46",q:"Wie erklären sich Underachiever laut Bedingungsmodell typischerweise ihre Leistungen?",
+ o:[["Misserfolge mit mangelnder Fähigkeit, Erfolge mit Glück oder leichter Aufgabe",1],["Misserfolge mit Pech, Erfolge mit eigener Fähigkeit",0],["Misserfolge mit zu wenig Anstrengung, Erfolge mit guter Strategie",0],["Misserfolge und Erfolge gleichermaßen mit eigener Anstrengung",0]],
+ tip:"Dieses Muster untergräbt das Selbstvertrauen.",exp:"Sie sehen keinen Zusammenhang zwischen Erfolg und eigenem Bemühen oder Vorgehen. Deshalb gehört die „Reattribution“ zur Intervention."},
+{t:"Kap. 5 · Allgemeine Lernschwäche",s:"92–93",q:"Auf welche drei Ursachenbereiche führt Kapitel 5 eine allgemeine Lernschwäche im Wesentlichen zurück?",
+ o:[["Lernvoraussetzungen, Lernaktivitäten und Vorwissen",1],["Vererbung, Ernährung und zu wenig Schlaf",0],["Klassengröße, Unterrichtsstil und Schulform",0],["Lesen, Schreiben und Rechnen",0]],
+ tip:"Was bringt das Kind mit, was tut es, was weiß es?",exp:"Unzureichende (funktionale) Lernvoraussetzungen, unzureichende Lernaktivitäten und lückenhaftes Vorwissen wirken zusammen."},
+{t:"Kap. 5 · Allgemeine Lernschwäche",s:"96",q:"Wie viele Lernreaktionen sollen laut Kapitel 5 zu Beginn sofort positiv verstärkt werden können?",
+ o:[["Etwa 90 %",1],["Etwa 50 %",0],["Etwa 25 %",0],["Nur vollständig gelöste Aufgaben",0]],
+ tip:"Das Kind soll fast durchgehend Erfolg erleben.",exp:"Die Intervention wird so gestaltet, dass ca. 90 % der Lernreaktionen sofort und positiv verstärkt werden können. Auch erwünschte Teilhandlungen werden hervorgehoben."},
+{t:"Kap. 6 · Entwicklungsverzögerungen",s:"105",q:"Warum gilt „Entwicklungsverzögerung“ als vorläufige Diagnose?",
+ o:[["Weil sie bei Kindern unter 5 Jahren mit noch unklarem Verlauf oder unklarer Zuordnung gestellt wird",1],["Weil sie nach sechs Monaten automatisch ihre Gültigkeit verliert",0],["Weil sie nur von Erzieher:innen und nicht von Fachleuten gestellt wird",0],["Weil sie erst mit einem standardisierten Schulleistungstest am Ende der 1. Klasse bestätigt werden kann",0]],
+ tip:"Wie sicher lassen sich sehr junge Kinder diagnostizieren?",exp:"Sie wird gestellt, wenn Ergebnisse uneinheitlich sind, der Verlauf unsicher ist oder noch nicht standardisiert getestet werden kann. Später kann daraus eine umschriebene Störung werden."},
+{t:"Kap. 6 · Entwicklungsverzögerungen",s:"106",q:"Wie wird der Entwicklungsquotient (EQ) berechnet?",
+ o:[["Entwicklungsalter geteilt durch Lebensalter, mal 100",1],["Lebensalter geteilt durch Entwicklungsalter, mal 100",0],["Lebensalter minus Entwicklungsalter",0],["Entwicklungsalter mal Lebensalter, geteilt durch 100",0]],
+ tip:"Ein verzögertes Kind hat einen Wert unter 100.",exp:"Liegt der EQ mehr als 2 Standardabweichungen unter der Altersnorm (EQ unter 70), gilt das als gesicherter Hinweis auf eine gravierende Verzögerung."},
+{t:"Kap. 7 · Ausrichtung der Interventionen",s:"130–131",q:"Ein Kind lernt sehr selten und nur kurz. Welche Methode ordnet Tabelle 7.2 dieser geringen Lernaktivität zu?",
+ o:[["Operante Verstärkung",1],["Direkte Instruktion",0],["Komplexitätsreduktion",0],["Vernetzung von Elternhaus und Schule",0]],
+ tip:"Häufigkeit und Dauer sollen steigen.",exp:"Geringe Lernaktivität: operante Verstärkung. Oberflächliches Lernen: Lernstrategien. Fehlendes Vorwissen: direkte Instruktion. Zufällige Informationsaufnahme: Komplexitätsreduktion."},
+{t:"Kap. 7 · Ausrichtung der Interventionen",s:"129",q:"Was leistet das „funktionale Bedingungsmodell“ am Ende der Diagnostik?",
+ o:[["Es klärt, wie die Beeinträchtigung zustande kommt und was sie aufrechterhält.",1],["Es legt fest, welche Schulform das Kind künftig besuchen soll.",0],["Es ersetzt die Prüfung von Seh- und Hörvermögen.",0],["Es berechnet die Differenz zwischen IQ und Schulleistung.",0]],
+ tip:"Entstehung und Verfestigung.",exp:"Die gesammelten Informationen werden auf ursächliche und aufrechterhaltende Bedingungen hin bewertet, z. B. mit dem SORKC-Modell. Daraus wird die Intervention abgeleitet."},
+{t:"Kap. 8 · Frühprävention",s:"144–145",q:"Was ist mit „Verhältnisprävention“ gemeint?",
+ o:[["Die Intervention richtet sich an Eltern bzw. Fachkräfte und gestaltet die Umgebung des Kindes.",1],["Die Intervention richtet sich an das Kind und stärkt direkt seine Kompetenzen.",0],["Die Intervention behandelt eine bereits diagnostizierte Lernstörung.",0],["Die Intervention vergleicht das Kind mit der Altersnorm.",0]],
+ tip:"Gemeint sind die Lebensverhältnisse.",exp:"Verhaltensprävention setzt dagegen an der Person des Kindes an. Verhältnisprävention ist vor allem im Alter von null bis drei Jahren angebracht, z. B. als „Frühe Hilfen“."},
+{t:"Kap. 11 · Flüssiges Lesen",s:"185",q:"Welche vier Aspekte umfasst flüssiges Lesen?",m:true,
+ o:[["Lesegenauigkeit",1],["Automatisierung",1],["Lesegeschwindigkeit",1],["Ausdrucksvolles Vorlesen (Prosodie)",1],["Rechtschreibung",0],["Textproduktion",0]],
+ tip:"Alle vier hört man beim Vorlesen.",exp:"Nach Rosebrock und Nix (2006): genau, automatisiert, zügig und ausdrucksvoll."},
+{t:"Kap. 11 · Flüssiges Lesen",s:"195–196",q:"Wie schneiden Lautleseverfahren im Vergleich zu Vielleseverfahren ab?",
+ o:[["Lautleseverfahren sind wirksamer, mehr Lesezeit allein genügt nicht.",1],["Vielleseverfahren sind wirksamer, weil Kinder selbst wählen.",0],["Beide sind gleich wirksam, entscheidend ist die Textmenge.",0],["Beide sind wirkungslos, solange keine Eltern beteiligt sind.",0]],
+ tip:"Notwendig, aber nicht hinreichend.",exp:"Hinzukommen müssen Wiederholung und Automatisierung. Besonders gut wirkt Üben mit einer Fachkraft, individuellem Ziel, sichtbarem Fortschritt und Fehlerkorrektur."},
+{t:"Kap. 13 · Rechtschreibkenntnisse",s:"217",q:"Was ist das Grundprinzip der entwicklungsgemäßen Rechtschreibförderung?",
+ o:[["Gefördert wird auf der Stufe, auf der sich das Kind gerade befindet.",1],["Gefördert wird mit dem Stoff der besuchten Klassenstufe.",0],["Gefördert wird zuerst die visuelle Wahrnehmung mit sprachfreiem Material.",0],["Gefördert wird durch möglichst viele Klassendiktate.",0]],
+ tip:"Es liegt ein Stufenmodell zugrunde.",exp:"Ausgangspunkt ist der aktuelle Entwicklungsstand, angebahnt wird die nächsthöhere Stufe. Frühere Funktionstrainings (z. B. nach Frostig) erzielten kaum Erfolge."},
+{t:"Kap. 14 · Schreibkompetenz",s:"232–233",q:"Was vermittelt das SRSD-Modell von Harris und Graham?",
+ o:[["Schreibstrategien zusammen mit Techniken der Selbstregulation",1],["Rechtschreibregeln anhand von Entscheidungsbäumen",0],["Schönschrift durch Nachspuren vorgegebener Formen",0],["Freies Schreiben ohne Vorgaben und Rückmeldung",0]],
+ tip:"SR steht für „Self-Regulated“.",exp:"Self-Regulated Strategy Development verbindet Strategien zum Planen, Schreiben und Überarbeiten mit Zielsetzung, Selbstüberwachung und Selbstbewertung."},
+{t:"Kap. 15 · Sprachbarrieren",s:"245",q:"Was gilt laut Kapitel 15 für Rückmeldungen in der Sprachförderung?",
+ o:[["Mindestens fünfmal pro Sitzung, mit sofortiger Fehlerkorrektur",1],["Einmal am Ende der Woche in schriftlicher Form",0],["Nur bei Fehlern, damit Lob nicht zur Gewohnheit wird",0],["Möglichst gar nicht, um Sprechhemmungen zu vermeiden",0]],
+ tip:"Häufig und unmittelbar.",exp:"Erfolgsrückmeldungen werden mit einer Fähigkeitszuschreibung verbunden, und Lernfortschritte werden sichtbar gemacht."},
+{t:"Kap. 17 · Grundfertigkeiten des Rechnens",s:"269",q:"Warum ist sicher abrufbares mathematisches Faktenwissen (z. B. 4 + 5 = 9) so wichtig?",
+ o:[["Es entlastet das Arbeitsgedächtnis beim Lösen komplexerer Aufgaben.",1],["Es macht das Verständnis von Textaufgaben überflüssig.",0],["Es ersetzt die Einsicht in das Stellenwertsystem.",0],["Es verhindert, dass Kinder jemals mit den Fingern zählen.",0]],
+ tip:"Zwischenergebnisse müssen nicht erst ausgezählt werden.",exp:"Ergebnisse einfacher Aufgaben werden rasch aus dem Langzeitgedächtnis abgerufen. Mängel gehen meist auf unausgereifte Abzählstrategien zurück."},
+{t:"Kap. 18 · Text- und Sachaufgaben",s:"282, 288",q:"Welcher Ansatz gilt laut Kapitel 18 als effektivste Förderung bei Textaufgaben?",
+ o:[["Strategieinstruktion verbunden mit grafischen Hilfen",1],["Reines Üben schriftlicher Rechenverfahren",0],["Auswendiglernen von Musterlösungen",0],["Vorlesen der Aufgaben durch die Lehrkraft",0]],
+ tip:"Verstehen, planen, veranschaulichen.",exp:"Wichtig sind das Wiedergeben der Aufgabe in eigenen Worten, das Abschätzen des Lösungsraums und grafische Darstellungen. Metaanalysen berichten hohe Effektstärken."},
+{t:"Kap. 19 · Operante Verstärkung",s:"292",q:"Jessica klagt im Test über Kopfschmerzen und darf ihn abbrechen. Künftig klagt sie häufiger. Was liegt vor?",
+ o:[["Negative Verstärkung",1],["Positive Verstärkung",0],["Direkte Bestrafung",0],["Indirekte Bestrafung",0]],
+ tip:"Das Verhalten nimmt zu, weil etwas Unangenehmes wegfällt.",exp:"Verstärkung = Verhalten nimmt zu. Negativ = ein unangenehmer Reiz wird entfernt."},
+{t:"Kap. 19 · Operante Verstärkung",s:"292",q:"Finn streitet heftig mit seiner Mutter und bekommt daraufhin eine Woche kein Taschengeld. Das Streiten nimmt ab. Was liegt vor?",
+ o:[["Indirekte Bestrafung",1],["Direkte Bestrafung",0],["Negative Verstärkung",0],["Positive Verstärkung",0]],
+ tip:"Etwas Angenehmes wird entzogen.",exp:"Bestrafung = Verhalten nimmt ab. Indirekt = eine Belohnung entfällt. Bei direkter Bestrafung wird dagegen ein unangenehmer Reiz dargeboten, z. B. eine Rüge."},
+{t:"Kap. 20 · Unterrichtsbeteiligung",s:"306",q:"Eine Schülerin beantwortet eine Frage der Lehrkraft. Wie wird das im Münchener Aufmerksamkeitsinventar (MAI) kodiert?",
+ o:[["On-Task reaktiv",1],["On-Task aktiv",0],["On-Task passiv",0],["Off-Task passiv",0]],
+ tip:"Geht die Handlung von ihr selbst aus?",exp:"Reaktiv: angemessene Reaktion auf eine Anforderung. Aktiv: selbstinitiiert, z. B. sich freiwillig melden. Passiv: z. B. zur Tafel sehen."},
+{t:"Kap. 21 · Regelkonformes Verhalten",s:"316–317",q:"Eine Lehrkraft stellt sich neben zwei zankende Schüler und spricht dabei weiter zur Klasse. Welches Merkmal nach Kounin ist das?",
+ o:[["Überlappung",1],["Allgegenwärtigkeit",0],["Reibungslosigkeit und Schwung",0],["Kooperative Verhaltensmodifikation",0]],
+ tip:"Zwei Dinge geschehen gleichzeitig.",exp:"Überlappung heißt, Disziplinprobleme zu lösen, ohne den Unterricht zu unterbrechen. Allgegenwärtigkeit heißt, jederzeit zu wissen und zu zeigen, was im Raum vor sich geht."},
+{t:"Kap. 22 · Förderung von Interessen",s:"326",q:"Welche grundlegenden Bedürfnisse müssen nach Deci und Ryan erfüllt sein, damit sich Interesse entwickelt?",m:true,
+ o:[["Kompetenz",1],["Selbstbestimmung",1],["Soziale Einbindung",1],["Wettbewerb",0],["Materielle Belohnung",0]],
+ tip:"Es sind drei.",exp:"Im Unterricht: positive Rückmeldungen zur Kompetenz, Mitbestimmung und ein partnerschaftlicher Umgang der Lehrkraft."},
+{t:"Kap. 23 · Gedächtnisleistungen",s:"340",q:"Aus welchen Untersystemen besteht das Arbeitsgedächtnis nach Baddeley neben der zentralen Exekutive?",
+ o:[["Phonologische Schleife, visuell-räumlicher Notizblock, episodischer Puffer",1],["Sensorisches Register, Kurzzeitspeicher, Langzeitspeicher",0],["Deklaratives, prozedurales und episodisches Gedächtnis",0],["Selektive, geteilte und dauerhafte Aufmerksamkeit",0]],
+ tip:"Eines für Sprache, eines für Bilder, eines verbindet.",exp:"Die zentrale Exekutive steuert die drei Untersysteme. Sensorisches Register, Kurz- und Langzeitspeicher stammen aus dem Modell von Atkinson und Shiffrin."},
+{t:"Kap. 23 · Gedächtnisleistungen",s:"347–348",q:"Wie beurteilt Kapitel 23 reine Arbeitsgedächtnistrainings?",
+ o:[["Der Transfer auf ungeübte, schulnahe Aufgaben ist fraglich.",1],["Sie verbessern Schulleistungen stärker als Strategietrainings.",0],["Sie sind völlig wirkungslos, auch bei den geübten Aufgaben.",0],["Sie vergrößern nachweislich die Kapazität des Kurzzeitspeichers.",0]],
+ tip:"Trainingsnah ja, aber …",exp:"Belegt sind vor allem trainingsnahe Effekte. Erfolgreicher ist die Kombination von Strategiewissen, Strategieanwendung und exekutiver Metakognition."},
+{t:"Kap. 24 · Aufmerksamkeit",s:"352",q:"Welche Aufmerksamkeitsformen fallen in der Schule vor allem ins Gewicht?",
+ o:[["Selektive Aufmerksamkeit und Daueraufmerksamkeit",1],["Geteilte Aufmerksamkeit und tonische Alertness",0],["Phasische und tonische Alertness",0],["Geteilte Aufmerksamkeit und Daueraufmerksamkeit",0]],
+ tip:"Auf das Wichtige achten und dranbleiben.",exp:"Deshalb setzen Trainings meist hier an. Sie arbeiten mit Selbstverbalisierungen („Halt Stopp, genau hinschauen!“), Verstärkung und Einbezug der Bezugspersonen."},
+{t:"Kap. 25 · Begrifflich-kategoriale Verarbeitung",s:"363–364",q:"Ein Kind ordnet Apfelsine und Stoffball zusammen, weil beide rund sind. In welcher Phase befindet es sich?",
+ o:[["Perzeptive Phase",1],["Egozentrische Phase",0],["Phase der funktionalen Orientierung",0],["Phase der kategorialen Gruppierung",0]],
+ tip:"Das Aussehen entscheidet.",exp:"Reihenfolge: egozentrisch (gefällt mir), perzeptiv (Aussehen), funktional (Verwendungszweck), kategorial (abstrakter Oberbegriff)."},
+{t:"Kap. 26 · Strategisch und selbstgesteuert lernen",s:"375–376",q:"Was bedeutet es, dass Lernverhalten unter „Reizkontrolle“ steht?",
+ o:[["Das Lernen wird von der Aufgabe und ihrem Ziel bestimmt, das Kind sieht sie als verbindlich an.",1],["Das Lernen wird ständig von Störreizen in der Umgebung unterbrochen, das Kind kann sie nicht ausblenden.",0],["Das Kind lernt nur, solange eine Lehrkraft es kontrolliert.",0],["Das Kind wählt seine Aufgaben danach aus, wie reizvoll sie aussehen.",0]],
+ tip:"Es ist etwas Positives: Das Kind bleibt dran.",exp:"Fehlt diese Verbindlichkeit, weicht das Kind aus. Verstärkt wird dann das Vermeiden von Unbehagen statt der Bewältigung der Aufgabe."},
+{t:"Kap. 27 · Metakognitives Lernen",s:"386",q:"Worauf bezieht sich der „innere Dialog“ beim metakognitiven Lernen im Kern?",
+ o:[["Planen, Überwachen und Steuern des eigenen Lernens",1],["Lesen, Schreiben und Rechnen in Gedanken",0],["Wiederholen, Abrufen und Vergessen von Inhalten",0],["Loben, Tadeln und Vergleichen mit anderen",0]],
+ tip:"Vor, während und bei Schwierigkeiten.",exp:"Lernende treten sich selbst wie eine dritte Person gegenüber: Sie befragen, prüfen und korrigieren ihr Vorgehen."},
+{t:"Kap. 28 · Förderunterricht",s:"400",q:"Was ist Förderunterricht mit „externer Differenzierung“?",
+ o:[["Kinder verlassen zeitweilig den Klassenunterricht und werden einzeln oder in Kleingruppen gefördert.",1],["Kinder erhalten innerhalb der Klasse angepasste Aufgaben durch eine zweite Lehrkraft.",0],["Kinder besuchen nachmittags eine Nachhilfeeinrichtung.",0],["Kinder wiederholen eine Klassenstufe mit angepasstem Lehrplan.",0]],
+ tip:"Extern heißt hier: außerhalb des Klassenverbands, aber in der Schule.",exp:"Daneben gibt es Förderung mit innerer Differenzierung (im Klassenverband) und von außerschulischer Seite (z. B. Praxen, Nachhilfe)."},
+{t:"Kap. 29 · PC-gestützte Programme",s:"415, 425",q:"Welche Merkmale machen Lernsoftware wirksam?",m:true,
+ o:[["Sofortige Rückmeldung",1],["Reizarme Gestaltung",1],["Anpassung der Schwierigkeit an das Leistungsniveau",1],["Aufwendige Rahmengeschichten und Animationen",0],["Seltene, dafür sehr lange Übungseinheiten",0]],
+ tip:"Alles, was nicht zur Aufgabe gehört, lenkt ab.",exp:"Häufig (täglich) und kurz (höchstens eine Viertelstunde) üben, ohne ablenkende Reize („within stimuli“)."},
+{t:"Kap. 30 · Einzelfallanalyse",s:"431",q:"Ein Lesetraining beginnt genau dann, wenn das Kind in eine andere Klasse wechselt. Was ist das Problem bei der Bewertung?",
+ o:[["Eine konfundierende Variable: Der Klassenwechsel könnte die Verbesserung bewirkt haben.",1],["Eine fehlende abhängige Variable: Die Leseleistung lässt sich nicht mehr messen.",0],["Ein zu stabiles Niveau: Veränderungen sind in der A-Phase nicht erlaubt.",0],["Eine zu große Stichprobe: Ein einzelnes Kind reicht als Fall nicht aus.",0]],
+ tip:"Welche andere Erklärung gäbe es?",exp:"Abhilfe schaffen wiederholte Messungen sowie systematisches Ein- und Absetzen oder zeitversetztes Einführen der Intervention."},
+{t:"Kap. 31 · Wirkfaktoren beim Lernen",s:"449",q:"Welche vier Aussagen trifft Kapitel 31 über wirksame Interventionen?",m:true,
+ o:[["Sie fördern störungsbezogen.",1],["Sie betonen die Bedeutung des Übens.",1],["Sie vermitteln, „wie“ etwas erlernt werden kann.",1],["Sie setzen frühzeitig ein.",1],["Sie trainieren zuerst allgemeine Wahrnehmungsfunktionen.",0],["Sie verzichten auf Vorgaben und Anleitung.",0]],
+ tip:"Woran, womit, wie und wann.",exp:"Diese vier Aussagen gliedern das Kapitel und fassen Teil 2 zusammen."},
+{t:"Kap. 31 · Wirkfaktoren beim Lernen",s:"453",q:"Was bedeutet, an der „Null-Fehler-Grenze“ zu beginnen?",
+ o:[["Mit der schwierigsten Aufgabe starten, die das Kind zuverlässig lösen kann",1],["Mit der leichtesten Aufgabe starten, die das Programm enthält",0],["So lange üben, bis das Kind keine Fehler mehr macht, und dann beenden",0],["Mit einer Aufgabe starten, an der das Kind sicher scheitert",0]],
+ tip:"Weder Unter- noch Überforderung.",exp:"Lernen soll weitgehend fehlerfrei ablaufen. Neue Inhalte werden mit gezielten Hilfen eingeführt, die später ausgeblendet werden."},
+];
+
+// ══ Offene Fragen ══  a = Musterlösung
+const KARTEN = [
+{t:K1,s:"21–25",q:"Was ist eine Lernstörung? Vergleichen Sie die Kriterien von ICD-10 und DSM-5 und nennen Sie die Ausschlusskriterien.",
+ a:"Lernstörung: gravierende, dauerhafte Schwierigkeiten beim Erwerb und bei der Anwendung schulischer Fertigkeiten (Lesen, Schreiben, Rechnen) trotz angemessenem Unterricht.\n\nICD-10: doppelte Diskrepanz\n• Leistung deutlich unter der Alters- bzw. Klassennorm (1.5 bis 2 Standardabweichungen)\n• Leistung deutlich unter dem nach der Intelligenz erwarteten Niveau\n\nDSM-5: keine IQ-Diskrepanz\n• Symptome seit mindestens 6 Monaten\n• trotz gezielter Intervention fortbestehend\n\nBeide verlangen eine testpsychologische und eine klinische Untersuchung.\n\nAusschlusskriterien:\n• neurologische Erkrankung oder Sinnesstörung\n• gravierende Mängel in der Beschulung oder unzureichende Unterrichtssprache\n• intellektuelle Beeinträchtigung (IQ unter 70)"},
+{t:K1,s:"22, 29–30",q:"Erläutern Sie den Unterschied zwischen Lernstörung und Lernschwäche. Warum ist die Unterscheidung über das IQ-Diskrepanzkriterium problematisch?",
+ a:"Lernstörung (ICD): stark unterdurchschnittliche Schulleistung UND bedeutsame Abweichung vom Intelligenzniveau.\nLernschwäche: stark unterdurchschnittliche Schulleistung bei normaler Intelligenz (IQ 85–115), aber ohne erfüllte IQ-Diskrepanz.\n\nProbleme:\n• Interventionen wirken bei beiden Gruppen ähnlich gut.\n• Die Häufigkeit hängt stark vom Kriterium ab: ca. 13 % mit, ca. 23 % ohne IQ-Diskrepanz (Fischbach et al., 2013).\n• Fast der Hälfte der lernschwachen Kinder können Nachteilsausgleich und Förderung vorenthalten werden.\n• Wer wartet, bis die Diskrepanz groß genug ist, verliert Zeit für frühe Förderung.\n\nDie S3-Leitlinie Rechenstörung (2018) empfiehlt das IQ-Kriterium nicht mehr."},
+{t:K1,s:"34–35",q:"In welchen vier Bereichen liegen nach Lauth, Brunstein und Grünke die Probleme lernschwacher Kinder? Erläutern Sie jeden Bereich mit einem Beispiel.",
+ a:"1. Basisfertigkeiten: grundlegende Informationsverarbeitung, z. B. Aufmerksamkeit ausrichten, sich etwas merken. Beispiel: Buchstaben-Laut-Verbindungen werden nicht behalten.\n2. Wissens- und Begriffssysteme: lückenhaftes Vorwissen, neue Inhalte lassen sich nicht einordnen. Beispiel: Ohne Zehnerzerlegung wird der Zehnerübergang nicht verstanden.\n3. Metakognitive bzw. exekutive Funktionen: Lernen wird kaum geplant, überwacht und gesteuert. Beispiel: Fehler werden nicht bemerkt.\n4. Motivation: wenig und oberflächliche Lernaktivität, Meidung. Beispiel: Das Kind schiebt Aufgaben auf und will schnell fertig sein.\n\nFolgerung: betroffene Bereiche diagnostizieren und gezielt fördern."},
+{t:K1,s:"35–37",q:"Nennen und erläutern Sie die umfassenderen Konzepte zur Erklärung von Lernstörungen.",
+ a:"• Überselektivität: Informationen werden nicht präzise eingeordnet, sondern willkürlich herausgegriffen. Lerngewinne sind zufällig.\n• Fehlende Lernvoraussetzungen: z. B. geringer Wortschatz, Defizite im phonologischen Rekodieren.\n• Allmähliches Zurückbleiben (einschleichende Lernstörung): Anfängliche Schwierigkeiten wachsen sich aus, weil der Unterricht voranschreitet.\n• Mangelhafte Lernaktivität: wenig Planung und Strategien, sporadisches, flüchtiges Lernen.\n• Soziale Benachteiligung: geringe Anregung, ungünstige Voraussetzungen, enger Zusammenhang von Herkunft und Schulerfolg.\n• Unzureichendes Sprachvermögen: Unterricht wird nicht ausreichend verstanden, inneres Sprechen zur Selbststeuerung ist erschwert."},
+{t:K3,s:"59–61",q:"Welche vier kognitiven Fähigkeiten sind für das Rechnenlernen besonders wichtig? Beschreiben Sie jeweils typische Störungssymptome.",
+ a:"1. Vorstellungsfähigkeit: zählendes Rechnen, Zahlen werden am Zahlenstrahl nicht verortet, kein Schätzen, Verdoppeln oder Halbieren.\n2. Sprachrezeption: Textaufgaben, relationale Begriffe („um 3 kleiner als“) und Erklärungen werden nicht verstanden.\n3. Gedächtnis: Einspluseins und Einmaleins werden trotz Übens nicht behalten, Zwischenergebnisse gehen verloren.\n4. Rechts-Links-Unterscheidung: Zahleninversion (57 statt 75), Umkehr der Operation (+ statt −)."},
+{t:K3,s:"61–66",q:"Beschreiben Sie das diagnostische Vorgehen bei Verdacht auf eine Rechenschwäche.",
+ a:"Grundlage: psychometrische Tests und klinische Untersuchung.\n\n1. Rechentest (zuverlässig ab Ende der 1. Klasse), z. B. DEMAT oder BADYS. Kriterium: 1.5 Standardabweichungen unter der Norm (Prozentrang unter 7). Stützt die klinische Untersuchung den Verdacht, genügt eine Standardabweichung (Prozentrang unter 16).\n2. Fehleranalyse: systematische Fehler und Denkwege, auf curricularer und kognitiver Ebene.\n3. Arbeitsgedächtnis prüfen, vor allem visuell-räumlich, z. B. mit der AGTB 5–12.\n4. Anamnese mit Eltern und ggf. Lehrkraft.\n5. Motorische Entwicklung, Vorstellungsvermögen und Rechts-Links-Unterscheidung beobachten.\n6. Kognitive Grundfähigkeiten: nach S3-Leitlinie nicht nötig, aber sinnvoll, um eine Intelligenzminderung auszuschließen."},
+{t:K3,s:"68–70",q:"Welche Inhalte umfasst die Förderung bei Rechenschwäche? Nennen Sie zu den Rechenstrategien je ein Beispiel.",
+ a:"1. Verständnis im Zahlenraum bis 20\n• Verdoppeln/Fastverdoppeln: 6 + 7 = 6 + 6 + 1\n• Zehnerergänzung: 7 + 5 = 7 + 3 + 2\n• Zehnernähe: 7 + 9 = 7 + 10 − 1\n\n2. Strategien im Zahlenraum bis 100\n• Ergänzung: 41 − 38, denn 38 + 3 = 41\n• Zehner-Einer: 82 − 46 = 82 − 40 − 6\n• Sprung: 54 − 19 = 54 − 20 + 1\n\n3. Textaufgaben: zwischen Sprache, Handlung, Bild und Symbol in alle Richtungen übersetzen.\n4. Geometrie, besonders Kopfgeometrie.\n5. Automatisierung mit angeleiteter Hilfe der Eltern.\n\nWichtige Veranschaulichung: der leere Zahlenstrahl. Material allein genügt nicht, weil Kinder sonst beim Abzählen bleiben."},
+{t:K4,s:"79–80",q:"Erläutern Sie das Bedingungsmodell von Lese- und Rechtschreibschwierigkeiten.",
+ a:"Charakteristische Fertigkeitsmängel, zum Teil genetisch bedingt:\n• Phonologische Bewusstheit: Lautstruktur der Sprache wird nicht erkannt (Reime, Alliterationen).\n• Phonologische Informationsverarbeitung: Buchstaben- in Lautfolgen übersetzen gelingt zu langsam, die Lautsynthese misslingt.\n• Serielle Benennungsgeschwindigkeit: Wörter im orthografischen Lexikon werden nicht rasch genug aktiviert.\n• Visuelle Verarbeitung: nur bei einer Untergruppe, z. B. magnozelluläres System.\n\nAußerdem:\n• Lernverhalten: geringe Ausdauer, Konzentrationsschwächen.\n• Fehlende Förderung in Familie und Schule.\n\nAufrechterhaltung: Kinder lesen ungern und wenig, üben dadurch weniger, der Rückstand wächst. Das wirkt sich auf Wortschatz und Weltwissen in fast allen Fächern aus."},
+{t:K4,s:"84–86",q:"Vergleichen Sie die Programme „Lautgetreue Lese-Rechtschreibförderung“ (Reuter-Liehr), „Kieler Leseaufbau“ und „Marburger Rechtschreibtraining“ nach Zielgruppe und Vorgehen.",
+ a:"Reuter-Liehr\n• ab Klasse 3, Kleingruppe oder einzeln\n• silbenweises Mitsprechen und Lesen, lauttreues Schreiben in sechs Phonemstufen, Handzeichen\n\nKieler Leseaufbau\n• Kinder mit gravierenden Rückständen, auch ältere Kinder und erwachsene Analphabet:innen\n• Leselehrgang von ca. 60 Stunden in kleinsten Schritten, Lautgebärden, Spiele, Software\n\nMarburger Rechtschreibtraining\n• Kinder, die einfache Laut-Buchstaben-Zuordnungen beherrschen, aber Regeln nicht anwenden; nicht für Klasse 1\n• Regelwissen mit Visualisierungshilfen und Entscheidungsbäumen; einzeln oder bis zu fünf Kinder"},
+{t:K9,s:"156–157",q:"Was ist phonologische Bewusstheit? Unterscheiden Sie weiteren und engeren Sinn und begründen Sie ihre Bedeutung für den Schriftspracherwerb.",
+ a:"Fähigkeit, die Lautstruktur der gesprochenen Sprache zu analysieren und zu manipulieren.\n\nWeiterer Sinn: größere Einheiten. Wörter in Sätzen und Silben in Wörtern unterscheiden, Reime erkennen und bilden.\nEngerer Sinn: einzelne Laute. An- und Endlaut erkennen, Wörter in Laute zerlegen, Laute verbinden.\n\nBedeutung: wichtige Vorläuferfertigkeit. Längsschnittstudien zeigen, dass Defizite das Lesen- und Schreibenlernen gefährden. Etwa 5 bis 9 % eines Jahrgangs haben vor der Einschulung gravierende Rückstände. Diese lassen sich gezielt trainieren.\n\nDas Training ist kein vorgezogener Lese- und Schreibunterricht."},
+{t:K9,s:"160–163",q:"Beschreiben Sie Aufbau und Ablauf der Programme „Hören, lauschen, lernen“ I und II.",
+ a:"HLL I (Küspert & Schneider): 57 Sprachspiele in sechs aufeinander aufbauenden Einheiten\n1. Lauschspiele: Geräusche genau hören\n2. Reimen\n3. Sätze und Wörter: z. B. ein Klötzchen pro Wort\n4. Silben: klatschen, verbinden\n5. Anlaute: Nnnn-adel\n6. Laute: Synthese und Analyse\n\nHLL II (Plume & Schneider): Buchstaben-Laut-Zuordnung mit zwölf häufigen Buchstaben\n• Laut und Buchstabe verknüpfen (Buchstaben-Laut-Geschichten, Tastbuchstaben)\n• Anlaut und Buchstabe verknüpfen (Anlaut-Lotto, Anlautdomino)\n\nRahmen: letztes Kindergartenhalbjahr, täglich 10 bis 15 Minuten, vier bis acht Kinder, durch Erzieher:innen. HLL I allein 20 Wochen, kombiniert je zehn Wochen."},
+{t:K9,s:"164–166",q:"Beurteilen Sie die Wirksamkeit von Trainings der phonologischen Bewusstheit.",
+ a:"Dafür spricht:\n• Kontrollgruppenstudien der 1990er Jahre: kurz- und langfristig wirksam, am besten kombiniert mit Buchstaben-Laut-Training.\n• Risikokinder erreichten annähernd das Niveau einer unausgelesenen Vergleichsgruppe.\n• Auch neuere Studien finden positive Effekte auf die phonologische Bewusstheit.\n\nEinschränkungen:\n• Auf Lesen und Schreiben zeigen sich heute nur noch mäßige Wirkungen. Gründe: bessere Sprachförderung und besserer Erstleseunterricht, oft ungenaue Umsetzung des Manuals.\n• Nach der Einschulung ist der Effekt auf den Schriftspracherwerb sehr begrenzt (z. B. Hexe Susi).\n\nFolgerung: früh beginnen, vollständig und manualgetreu durchführen, mit Buchstaben bzw. in der Schule direkt mit Rechtschreiben verbinden (PHONIT, Lautarium)."},
+{t:K10,s:"172–177",q:"Nennen Sie konkrete Methoden zur Förderung (a) der Lesesicherheit am Anfang und (b) der Lesegeschwindigkeit in späteren Klassen.",
+ a:"(a) Lesesicherheit\n• Buchstaben-Laut-Zuordnung einprägen, z. B. mit logopädischem Spiegel oder Lautgebärden\n• Phonologisches Rekodieren, z. B. Silbentreppe\n• Lauttreue Wörter mit steigender Schwierigkeit\n• Silbengliederung: Silbenschreiten, silbenweises Lesen, Silbenbögen\n\n(b) Lesegeschwindigkeit\n• Blitzkarten: Darbietung bis auf knapp eine Sekunde verkürzen\n• Wiederholtes Lesen von Texten, z. B. mit Audioaufnahme\n• Wortmaterial nach Gemeinsamkeiten gruppieren\n• Lesemotivation stärken: passende Schwierigkeit, Interessen berücksichtigen"},
+{t:K10,s:"177–179",q:"Wie können Mitschüler:innen und Eltern die Leseförderung unterstützen? Worauf ist jeweils zu achten?",
+ a:"Mitschüler:innen: Paarweises Lesen nach Topping et al.\n• lesestärkeres (Tutor:in) und leseschwächeres Kind\n• dreimal wöchentlich eine halbe Stunde, mindestens acht Wochen\n• gemeinsames lautes Lesen und Vorlesen im Wechsel\n• bei Fehlern mindestens vier Sekunden Zeit, sonst Wort vorsagen und nachsprechen lassen\n• über den Inhalt sprechen\n• klare Aufträge, die Lehrkraft überwacht die Paare\n\nEltern\n• regelmäßig gemeinsam lesen und vorlesen\n• spannende Geschichten auswählen, Situation interessant gestalten\n• auf Fehler unterstützend, unaufwendig und unmittelbar reagieren\n• keinen zusätzlichen Druck ausüben\n• Anleitung und Beratung nötig"},
+{t:K12,s:"200–202",q:"Was ist reziprokes Lehren? Erläutern Sie die vier Lesestrategien und den theoretischen Hintergrund.",
+ a:"Von Palincsar und Brown (1984) entwickelte Methode zur Förderung des sinnverstehenden Lesens. Vier bis sechs Kinder bearbeiten Texte abschnittsweise und übernehmen abwechselnd die Rolle der Gruppenlehrkraft.\n\nStrategien\n• Klären: unbekannte Wörter und unklare Sätze\n• Fragen: Text mit Vorwissen verknüpfen, Verständnis prüfen\n• Zusammenfassen: Kernaussage knapp in eigenen Worten\n• Vorhersagen: Vermutung zum nächsten Abschnitt begründen und prüfen\n\nHintergrund: Modelle des metakognitiv angeleiteten und selbstregulierten Lernens. „Durch Lehren lernen wir“: Wer andere anleitet, schärft das eigene Wissen, wann und wie eine Strategie hilft. Ziel ist, dass jedes Kind Texte selbstständig versteht."},
+{t:K12,s:"203–208",q:"Skizzieren Sie den Ablauf eines Trainings mit reziprokem Lehren von der ersten Stunde bis zur selbstständigen Gruppenarbeit.",
+ a:"Einführungsphase (mindestens drei Stunden)\n• Stunde 1: Motivation, Begriff „Strategie“, Klären und Fragen\n• Stunde 2: Wiederholung, Zusammenfassen und Vorhersagen\n• Stunde 3: Rollen, Regeln und gute Rückmeldungen, Merkkarte für die Gruppenlehrkraft\nJede Strategie: erklären, kognitiv modellieren (laut denken), üben.\n\nDurchführungsphase (zehn bis 15 Stunden)\n• ab Stunde 4: selbstständiges Arbeiten in wechselnden Rollen, Auswahl aus mindestens zwei Texten\n• Die Trainerin beobachtet, hilft bei Bedarf und zieht sich immer mehr zurück.\n• am Ende jeder Sitzung Reflexion der Zusammenarbeit\n• regelmäßiges Leseverständnisquiz, Fortschritte in Diagrammen"},
+{t:K16,s:"256–258",q:"Beschreiben Sie das Entwicklungsmodell der Zahl-Größen-Verknüpfung nach Krajewski mit je einem Beispiel.",
+ a:"Ebene 1: Numerische Basisfertigkeiten. Zahlwörter ohne Größenbezug. Beispiel: Das Kind sagt „eins, zwei, drei“ auf, „drei“ meint aber nur den dritten Finger.\n\nEbene 2: Einfaches Zahlverständnis. Zahlwörter werden mit Größen verknüpft.\na) unpräzise: „zwei“ ist wenig, „hundert“ ist sehr viel; 15 und 16 sind nicht unterscheidbar.\nb) präzise: Jede Zahl steht für eine exakte Anzahl (Kardinalverständnis, Anzahlseriation).\nParallel: Verständnis für Größenrelationen ohne Zahlbezug (Teile und Ganzes, Zu- und Abnahme).\n\nEbene 3: Tiefes Zahlverständnis. Zahlwörter werden mit Größenrelationen verknüpft. Beispiel: 5 lässt sich in 3 und 2 zerlegen, der Unterschied zwischen 5 und 3 ist 2.\n\nEin Kind kann sich je nach Zahlenraum und Darstellungsform auf verschiedenen Ebenen befinden."},
+{t:K16,s:"256–264",q:"Stellen Sie das Förderprogramm „Mengen, zählen, Zahlen“ vor: Zielgruppe, Prinzipien, Aufbau und Durchführung.",
+ a:"Zielgruppe: vor allem Vorschulkinder und Erstklässler:innen mit Risiko für eine Rechenschwäche, auch Kinder mit Förderschwerpunkt Lernen oder geistige Entwicklung.\n\nPrinzipien: inhaltsspezifisch, systematisch entwicklungsorientiert, ressourcenorientiert (Arbeitsgedächtnis), Fokussierung der Aufmerksamkeit.\n\nAufbau\n1. Größenrepräsentation von Zahlen (6 Sitzungen)\n2. Größenordnung der Zahlen (12 Sitzungen)\n3. Teil-Ganzes-Beziehungen und Differenzen (6 Sitzungen)\n\nDurchführung: 24 Sitzungen zu 30 Minuten in acht Wochen, einzeln oder in Gruppen von vier bis sechs Kindern. Zahlenraum bis zehn, einheitliches Material (Chips, Zahlentreppe). Leitfragen regen zum Verbalisieren an. Weiter geht es erst, wenn das Lernziel sicher erreicht ist."},
+{t:"Kap. 2 · Underachievement",s:"45–49",q:"Wie entsteht Underachievement, und wie kann man intervenieren?",
+ a:"Entstehung und Aufrechterhaltung\n• fehlende Lernstrategien\n• metakognitive Defizite: wenig Planung und Kontrolle\n• geringe Selbstwirksamkeit, ungünstige Ursachenerklärungen\n• geringe Lernmotivation, wenig Lernzeit\n\nIntervention (möglichst vor dem 10. bis 12. Lebensjahr)\n• Selbstverantwortung aufbauen, z. B. verbindliche Ziele und Verhaltensverträge\n• aufgabenspezifische Strategien vermitteln\n• Selbstkontrolle einüben („Stopp – erst planen!“)\n• Reattribution: Erfolge auf Vorgehen und Anstrengung zurückführen"},
+{t:"Kap. 7 · Ausrichtung der Interventionen",s:"130–131",q:"Welche drei Formen von Lernstörungen unterscheidet Tabelle 7.2 nach ihrer Ursache, und welche Interventionsmethoden passen dazu?",
+ a:"1. Unzureichendes Lernverhalten\n• geringe Lernaktivität: operante Verstärkung\n• oberflächliche Bearbeitung: Lernstrategien und prüfendes Vorgehen vermitteln\n\n2. Inhaltliche Lernrückstände\n• zufällige Informationsaufnahme: Komplexitätsreduktion\n• fehlendes Aufgaben- und Instruktionsverständnis: Vorwissen durch direkte Instruktion aufbauen\n\n3. Fehlende Lernvoraussetzungen\n• ungünstige Ausgangslagen (Sprache, Gedächtnis, Motivation): auf- und nachholendes Lernen\n• widersprüchliche Erwartungen von Elternhaus und Schule: elterliches Engagement anregen, stärker vernetzen\n\nOft wirken mehrere Ursachen zusammen, dann werden Methoden kombiniert."},
+{t:"Kap. 19 · Operante Verstärkung",s:"292–293",q:"Erklären Sie positive und negative Verstärkung sowie direkte und indirekte Bestrafung mit je einem Beispiel aus der Schule.",
+ a:"Verhalten nimmt zu\n• Positive Verstärkung: angenehmer Reiz wird dargeboten. Beispiel: Lob für das Melden.\n• Negative Verstärkung: unangenehmer Reiz entfällt. Beispiel: Test darf wegen Kopfschmerzen abgebrochen werden.\n\nVerhalten nimmt ab\n• Direkte Bestrafung: unangenehmer Reiz wird dargeboten. Beispiel: Rüge für Umherlaufen.\n• Indirekte Bestrafung: angenehmer Reiz entfällt. Beispiel: Ein Privileg wird gestrichen.\n\nWichtig ist die Kontingenz: Je regelhafter die Konsequenz auf das Verhalten folgt, desto stärker wirkt sie."},
+{t:"Kap. 31 · Wirkfaktoren beim Lernen",s:"449–458",q:"Was zeichnet wirksame Interventionen bei Lernstörungen aus? Erläutern Sie die vier Grundaussagen.",
+ a:"1. Störungsbezogen: an konkreten Symptomen ansetzen (z. B. fehlende Rechtschreibregeln) und unmittelbare Ursachen sowie aufrechterhaltende Bedingungen einbeziehen. Gedächtnis und Aufmerksamkeit nicht isoliert trainieren.\n2. Üben: intensiv, regelmäßig, mit lösbaren Aufgaben, sofortiger Korrektur und schrittweise ausgeblendeten Hilfen. Gelernt wird, was geübt wird.\n3. Das „Wie“ vermitteln: Lernstrategien explizit und direkt vermitteln (kognitives Modellieren), dazu Motivation über passende Aufgaben, Verstärkung und günstige Selbstbewertung.\n4. Frühzeitig: Risiken erkennen und vorbeugen, bevor sich Rückstände auswachsen."},
+];
+
+</script>
+<script>
+(() => {
+  const app = document.getElementById("app");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const topicsOf = list => [...new Set(list.map(x => x.t))];
+
+  const EXAM = [K1, K3, K4, K9, K10, K12, K16]; // Prüfungsliteratur Frühjahr 2027
+  const nr = t => parseInt(t.slice(5), 10);
+  let settings = { mode: "quiz", topics: new Set(EXAM), shuffle: true, limit: 0 };
+  let state = null;
+
+  // ───────── Startseite ─────────
+  function renderStart() {
+    state = null;
+    const pool = settings.mode === "quiz" ? QUIZ : KARTEN;
+    const topics = topicsOf(pool).sort((a, b) => nr(a) - nr(b));
+    const total = pool.filter(x => settings.topics.has(x.t)).length;
+    const n = settings.limit ? Math.min(settings.limit, total) : total;
+    const list = ts => ts.map(t => `
+          <label><input type="checkbox" value="${esc(t)}" ${settings.topics.has(t) ? "checked" : ""}> ${esc(t)}
+          <span class="count">${pool.filter(x => x.t === t).length}</span></label>`).join("");
+    app.innerHTML = `
+      <h1>Test: Interventionen bei Lernstörungen</h1>
+      <p class="sub">Lauth, Grünke &amp; Brunstein (2025), Teil 1 und 2 · ${QUIZ.length} Multiple-Choice-Fragen und ${KARTEN.length} offene Fragen</p>
+      <div class="modes">
+        <button class="mode ${settings.mode === "quiz" ? "sel" : ""}" data-mode="quiz"><b>Multiple Choice</b><span>Sofortiges Feedback mit Tipp, Lösung und Seitenangabe</span></button>
+        <button class="mode ${settings.mode === "karten" ? "sel" : ""}" data-mode="karten"><b>Offene Fragen</b><span>Wie in der Klausur: erst selbst antworten, dann Musterlösung ansehen</span></button>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:8px"><h2 style="margin:0">Kapitel</h2><span class="spacer"></span>
+          <button class="ghost" id="exam">Prüfungskapitel</button><button class="ghost" id="all">Alle</button><button class="ghost" id="none">Keine</button></div>
+        <div class="topics"><h3>Prüfungsliteratur Frühjahr 2027</h3>${list(topics.filter(t => EXAM.includes(t)))}
+          <h3>Zusatz: übrige Kapitel</h3>${list(topics.filter(t => !EXAM.includes(t)))}</div>
+        <label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="shuf" ${settings.shuffle ? "checked" : ""}> Fragen in zufälliger Reihenfolge</label>
+        <label style="display:flex;gap:8px;margin-top:12px;align-items:center">Anzahl <select id="lim">${[0, 10, 20, 40].map(v => `<option value="${v}" ${settings.limit === v ? "selected" : ""}>${v || "alle"}</option>`).join("")}</select></label>
+      </div>
+      <button class="primary" id="go" ${n ? "" : "disabled"}>Starten (${n} ${n === 1 ? "Frage" : "Fragen"})</button>`;
+    app.querySelectorAll(".mode").forEach(b => b.onclick = () => { settings.mode = b.dataset.mode; renderStart(); });
+    app.querySelectorAll(".topics input").forEach(c => c.onchange = () => { c.checked ? settings.topics.add(c.value) : settings.topics.delete(c.value); renderStart(); });
+    app.querySelector("#all").onclick = () => { [...topicsOf(QUIZ), ...topicsOf(KARTEN)].forEach(t => settings.topics.add(t)); renderStart(); };
+    app.querySelector("#exam").onclick = () => { settings.topics = new Set(EXAM); renderStart(); };
+    app.querySelector("#lim").onchange = e => { settings.limit = +e.target.value; renderStart(); };
+    app.querySelector("#none").onclick = () => { settings.topics.clear(); renderStart(); };
+    app.querySelector("#shuf").onchange = e => settings.shuffle = e.target.checked;
+    app.querySelector("#go").onclick = () => {
+      let items = pool.filter(x => settings.topics.has(x.t));
+      if (settings.shuffle) items = shuffle(items);
+      if (settings.limit) items = items.slice(0, settings.limit);
+      start(items);
+    };
+  }
+
+  function start(items) {
+    state = { items, i: 0, results: [] };
+    settings.mode === "quiz" ? renderQuestion() : renderCard();
+  }
+
+  function header() {
+    const { i, items, results } = state;
+    const right = results.filter(r => r.ok).length;
+    return `<div class="meta"><span>Frage ${i + 1} von ${items.length}</span>
+      <span>${settings.mode === "quiz" ? `✓ ${right} richtig · ✗ ${results.length - right} falsch` : `${right} gewusst`}</span></div>
+      <div class="bar"><div style="width:${(i / items.length) * 100}%"></div></div>`;
+  }
+
+  // ───────── Quiz ─────────
+  function renderQuestion() {
+    const item = state.items[state.i];
+    const opts = shuffle(item.o.map(([text, ok]) => ({ text, ok: !!ok })));
+    const multi = !!item.m;
+    const chosen = new Set();
+    let done = false, tipShown = false;
+
+    app.innerHTML = `${header()}
+      <div class="card">
+        <span class="topic">${esc(item.t)}</span>
+        <p class="q">${esc(item.q)}</p>
+        <p class="hint-multi">${multi ? "Mehrere Antworten können richtig sein – wähle alle richtigen aus und klicke auf „Antwort prüfen“." : "Genau eine Antwort ist richtig."}</p>
+        <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${k + 1}</span><span>${esc(o.text)}</span><span class="mark"></span></button>`).join("")}</div>
+        <div id="pretip"></div>
+        <div id="fb"></div>
+        <div class="row actions">
+          <button class="ghost" id="tip">💡 Tipp</button>
+          <span class="spacer"></span>
+          <button class="ghost" id="quit">Beenden</button>
+          ${multi ? `<button class="primary" id="check" disabled>Antwort prüfen</button>` : ""}
+          <button class="primary" id="next" style="display:none">${state.i + 1 < state.items.length ? "Weiter →" : "Ergebnis anzeigen"}</button>
+        </div>
+        <div class="kbd">Tastatur: 1–${opts.length} auswählen · Enter ${multi ? "prüfen / " : ""}weiter · T Tipp</div>
+      </div>`;
+
+    const btns = [...app.querySelectorAll(".opt")];
+    const checkBtn = app.querySelector("#check");
+    const nextBtn = app.querySelector("#next");
+
+    const showTip = () => {
+      if (done || tipShown) return;
+      tipShown = true;
+      app.querySelector("#pretip").innerHTML = `<div class="tipbox pre"><b>💡 Tipp:</b> ${esc(item.tip)}</div>`;
+    };
+
+    const toggle = k => {
+      if (done) return;
+      if (multi) {
+        chosen.has(k) ? chosen.delete(k) : chosen.add(k);
+        btns[k].classList.toggle("sel");
+        checkBtn.disabled = chosen.size === 0;
+      } else { chosen.clear(); chosen.add(k); evaluate(); }
+    };
+
+    const evaluate = () => {
+      if (done || chosen.size === 0) return;
+      done = true;
+      const ok = opts.every((o, k) => o.ok === chosen.has(k));
+      btns.forEach((b, k) => {
+        b.disabled = true; b.classList.remove("sel");
+        const o = opts[k], c = chosen.has(k);
+        if (o.ok && c) { b.classList.add("right"); b.querySelector(".mark").textContent = "✓"; }
+        else if (!o.ok && c) { b.classList.add("wrong"); b.querySelector(".mark").textContent = "✗"; }
+        else if (o.ok && !c) { b.classList.add(multi ? "missed" : "right"); b.querySelector(".mark").textContent = multi ? "fehlt" : "✓"; }
+      });
+      app.querySelector("#pretip").innerHTML = "";
+      app.querySelector("#tip").style.display = "none";
+      const correct = opts.filter(o => o.ok).map(o => o.text);
+      const fb = app.querySelector("#fb");
+      if (ok) {
+        fb.innerHTML = `<div class="fb ok"><h3>✓ Richtig!${tipShown ? " (mit Tipp)" : ""}</h3><div class="exp">${esc(item.exp)}</div><div class="page">Nachlesen: S. ${esc(item.s)}</div></div>`;
+      } else {
+        const wrongPicked = opts.filter((o, k) => !o.ok && chosen.has(k)).length;
+        const missed = opts.filter((o, k) => o.ok && !chosen.has(k)).length;
+        let what = "";
+        if (multi) {
+          const parts = [];
+          if (wrongPicked) parts.push(`${wrongPicked} falsche Antwort${wrongPicked > 1 ? "en" : ""} gewählt`);
+          if (missed) parts.push(`${missed} richtige Antwort${missed > 1 ? "en" : ""} vergessen`);
+          what = ` – ${parts.join(", ")}`;
+        }
+        fb.innerHTML = `<div class="fb bad"><h3>✗ Leider falsch${what}</h3>
+          <div class="tipbox"><b>💡 Tipp zum Merken:</b> ${esc(item.tip)}</div>
+          <b>Richtige Lösung:</b><ul>${correct.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+          <b>Erklärung:</b><div class="exp">${esc(item.exp)}</div><div class="page">Nachlesen: S. ${esc(item.s)}</div></div>`;
+      }
+      state.results.push({ item, ok });
+      if (checkBtn) checkBtn.style.display = "none";
+      nextBtn.style.display = "";
+      nextBtn.focus();
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    const next = () => { state.i++; state.i < state.items.length ? renderQuestion() : renderResult(); };
+
+    btns.forEach((b, k) => b.onclick = () => toggle(k));
+    if (checkBtn) checkBtn.onclick = evaluate;
+    nextBtn.onclick = next;
+    app.querySelector("#tip").onclick = showTip;
+    app.querySelector("#quit").onclick = () => state.results.length ? renderResult() : renderStart();
+
+    document.onkeydown = e => {
+      if (e.target.tagName === "INPUT") return;
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= opts.length) toggle(n - 1);
+      else if (e.key === "Enter") { e.preventDefault(); done ? next() : multi && evaluate(); }
+      else if (e.key.toLowerCase() === "t") showTip();
+    };
+    window.scrollTo(0, 0);
+  }
+
+  // ───────── Offene Fragen ─────────
+  function renderCard() {
+    const item = state.items[state.i];
+    let shown = false;
+    app.innerHTML = `${header()}
+      <div class="card">
+        <span class="topic">${esc(item.t)}</span>
+        <p class="q">${esc(item.q)}</p>
+        <p class="hint-multi">Überlege dir deine Antwort (oder schreib sie auf) und vergleiche dann mit der Musterlösung.</p>
+        <textarea id="own" rows="4" style="width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)" aria-label="Deine Antwort" placeholder="Deine Antwort (optional)…"></textarea>
+        <div id="ans"></div>
+        <div class="row actions" id="act">
+          <button class="ghost" id="quit">Beenden</button><span class="spacer"></span>
+          <button class="primary" id="show">Musterlösung zeigen</button>
+        </div>
+      </div>`;
+    const reveal = () => {
+      if (shown) return; shown = true;
+      app.querySelector("#ans").innerHTML = `<div class="answer"><b>Musterlösung:</b>\n${esc(item.a)}\n<span class="page">Nachlesen: S. ${esc(item.s)}</span></div>`;
+      app.querySelector("#act").innerHTML = `<button class="ghost" id="quit">Beenden</button><span class="spacer"></span>
+        <button id="no">✗ Nicht gewusst</button><button class="primary" id="yes">✓ Gewusst</button>`;
+      app.querySelector("#quit").onclick = quit;
+      app.querySelector("#no").onclick = () => rate(false);
+      app.querySelector("#yes").onclick = () => rate(true);
+    };
+    const rate = ok => { state.results.push({ item, ok }); state.i++; state.i < state.items.length ? renderCard() : renderResult(); };
+    const quit = () => state.results.length ? renderResult() : renderStart();
+    app.querySelector("#show").onclick = reveal;
+    app.querySelector("#quit").onclick = quit;
+    document.onkeydown = null;
+    window.scrollTo(0, 0);
+  }
+
+  // ───────── Ergebnis ─────────
+  function renderResult() {
+    document.onkeydown = null;
+    const res = state.results;
+    const right = res.filter(r => r.ok).length;
+    const pct = res.length ? Math.round(right / res.length * 100) : 0;
+    const wrong = res.filter(r => !r.ok).map(r => r.item);
+    const byTopic = {};
+    res.forEach(r => { const t = (byTopic[r.item.t] ||= { n: 0, ok: 0 }); t.n++; if (r.ok) t.ok++; });
+    const msg = pct >= 90 ? "Hervorragend – du bist bestens vorbereitet! 🎉" : pct >= 70 ? "Gut gemacht! Wiederhole noch die falschen Fragen." :
+                pct >= 50 ? "Solide Basis – die markierten Themen nochmal anschauen." : "Da geht noch was – wiederhole die falschen Fragen gezielt.";
+    app.innerHTML = `
+      <div class="card">
+        <h2>Ergebnis</h2>
+        <div class="score">${right} / ${res.length} (${pct} %)</div>
+        <p>${msg}</p>
+        <table>${Object.entries(byTopic).map(([t, v]) => `<tr><td>${v.ok === v.n ? "✓" : "✗"} ${esc(t)}</td><td class="n">${v.ok} / ${v.n}</td></tr>`).join("")}</table>
+        <div class="row actions">
+          ${wrong.length ? `<button class="primary" id="again">${settings.mode === "quiz" ? "Falsche" : "Nicht gewusste"} Fragen wiederholen (${wrong.length})</button>` : ""}
+          <button id="restart">Zur Startseite</button>
+        </div>
+      </div>`;
+    if (wrong.length) app.querySelector("#again").onclick = () => start(settings.shuffle ? shuffle(wrong) : wrong);
+    app.querySelector("#restart").onclick = renderStart;
+    window.scrollTo(0, 0);
+  }
+
+  renderStart();
+})();
+</script>
+</body>
+</html>
